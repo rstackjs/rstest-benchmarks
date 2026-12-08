@@ -1,12 +1,12 @@
 # Frameworks benchmark
 
-Status: **completed**. 2026-11-16T06:37:15.083Z. Node v26.13.0; Apple M1 (Virtual); logical CPUs: 3; available parallelism: 3; darwin arm64.
+Status: **completed**. 2026-12-08T03:22:30.011Z. Node v26.13.0; Apple M1 (Virtual); logical CPUs: 3; available parallelism: 3; darwin arm64.
 
-Rstest source: `https://pkg.pr.new/@rstest/core@fe5e00a`. Resolved versions are listed below; the dependency lockfile is recorded with the run.
+Rstest source: `1.0.0-beta.2`. Resolved versions are listed below; the dependency lockfile is recorded with the run.
 
-Source: [GitHub Actions](https://github.com/rstackjs/rstest-benchmarks/actions/runs/43817845441), commit `8fa5cbf07ea8507371f84be42ddb4a9926562b08`, attempt 1; runner GitHub Actions 1000236305, GitHub Actions 1000236329, GitHub Actions 1000236306, GitHub Actions 1000236328, GitHub Actions 1000236307, GitHub Actions 1000236308, GitHub Actions 1000236309, GitHub Actions 1000236326, GitHub Actions 1000236327, image 20261104.0514.1, 20261112.0539.3.
+Source: [GitHub Actions](https://github.com/rstackjs/rstest-benchmarks/actions/runs/47978159909), commit `c24ffebf53c45a55a267814d077dd4fb92549578`, attempt 1; runner GitHub Actions 1000253297, GitHub Actions 1000253306, GitHub Actions 1000253314, GitHub Actions 1000253315, GitHub Actions 1000253294, GitHub Actions 1000253295, GitHub Actions 1000253313, GitHub Actions 1000253296, GitHub Actions 1000253312, image 20261130.0572.1.
 
-Published packages: jest 30.5.2, vitest 5.1.0, vitest-vmForks 5.1.0, rstest 0.12.6, rstest-vmForks 0.12.6.
+Published packages: jest 30.5.2, vitest 5.1.0, vitest-vmForks 5.1.0, rstest 1.0.0-beta.2, rstest-vmForks 1.0.0-beta.2.
 
 5 measured runs per framework/case/cache condition; medians. Each sample is a fresh process. Warm cache: one warmup after clearing caches; cold cache: cleared before every measured run. Node compile cache disabled; OS page cache and background load uncontrolled. Framework defaults, except explicitly named variants.
 
@@ -55,29 +55,29 @@ Distinct worker slots that executed test setup in each invocation, read from fra
 
 | Case | Jest + SWC | Vitest | Vitest vmForks | Rstest | Rstest vmForks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| backend | 🥇 1.03s | 2.47s | 1.36s | 1.74s | 🥈 1.14s |
-| barrel | 12.21s | 18.13s | 14.82s | 🥈 1.79s | 🥇 0.87s |
-| many-files | 🥈 5.77s | 31.52s | 8.39s | 21.36s | 🥇 3.99s |
-| minimal-node | 0.56s | 🥈 0.43s | 0.51s | 🥇 0.34s | 0.44s |
-| minimal-react | 0.87s | 0.87s | 🥇 0.83s | 0.93s | 🥈 0.85s |
-| module-graph | 5.33s | 11.47s | 6.15s | 🥈 4.48s | 🥇 2.25s |
-| react | 2.49s | 9.20s | 🥈 2.27s | 6.70s | 🥇 2.08s |
-| react (browser) | — | 🥇 6.22s | — | 🥈 7.01s | — |
-| startup | 0.93s | 0.88s | 🥈 0.70s | 0.77s | 🥇 0.58s |
+| backend | 1.64s | 2.83s | 🥈 1.46s | 2.03s | 🥇 1.08s |
+| barrel | 7.35s | 10.64s | 8.28s | 🥈 1.06s | 🥇 0.45s |
+| many-files | 🥈 4.94s | 28.06s | 7.26s | 17.72s | 🥇 4.02s |
+| minimal-node | 0.57s | 🥇 0.47s | 0.61s | 🥈 0.51s | 0.56s |
+| minimal-react | 1.02s | 🥇 0.93s | 🥈 0.99s | 1.31s | 1.26s |
+| module-graph | 2.88s | 6.22s | 3.57s | 🥈 2.47s | 🥇 1.37s |
+| react | 🥇 2.01s | 7.88s | 2.48s | 6.10s | 🥈 2.27s |
+| react (browser) | — | 🥇 6.01s | — | 🥈 7.33s | — |
+| startup | 0.61s | 0.73s | 0.56s | 🥈 0.54s | 🥇 0.44s |
 
 ### Memory (MiB, process-tree footprint peak)
 
 | Case | Jest + SWC | Vitest | Vitest vmForks | Rstest | Rstest vmForks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| backend | 368.57 | 🥈 159.03 | 301.48 | 🥇 156.51 | 325.40 |
-| barrel | 1097.44 | 586.41 | 1065.72 | 🥇 135.36 | 🥈 166.01 |
-| many-files | 457.11 | 🥇 190.81 | 482.04 | 🥈 222.10 | 447.28 |
-| minimal-node | 118.30 | 🥈 110.83 | 129.17 | 🥇 106.59 | 128.52 |
-| minimal-react | 🥇 230.00 | 🥈 249.14 | 260.76 | 283.78 | 293.05 |
-| module-graph | 560.56 | 🥈 289.23 | 622.11 | 🥇 269.45 | 513.34 |
-| react | 525.73 | 🥇 269.42 | 477.10 | 🥈 337.85 | 531.41 |
-| react (browser) | — | 🥈 919.54 | — | 🥇 363.44 | — |
-| startup | 132.84 | 🥇 115.40 | 138.62 | 🥈 118.96 | 139.21 |
+| backend | 381.05 | 🥈 161.44 | 302.15 | 🥇 153.46 | 315.60 |
+| barrel | 1101.65 | 582.99 | 1057.65 | 🥇 137.52 | 🥈 162.31 |
+| many-files | 457.32 | 🥇 190.52 | 507.42 | 🥈 206.44 | 447.70 |
+| minimal-node | 116.15 | 🥈 111.30 | 128.48 | 🥇 110.51 | 132.22 |
+| minimal-react | 🥇 234.91 | 🥈 248.31 | 261.90 | 306.15 | 309.56 |
+| module-graph | 579.89 | 🥈 292.01 | 642.25 | 🥇 226.15 | 505.14 |
+| react | 518.17 | 🥇 269.10 | 476.92 | 🥈 336.32 | 509.95 |
+| react (browser) | — | 🥈 916.86 | — | 🥇 401.76 | — |
+| startup | 137.08 | 🥇 114.38 | 140.36 | 🥈 121.16 | 138.46 |
 
 ## Warm framework cache
 
@@ -85,29 +85,29 @@ Distinct worker slots that executed test setup in each invocation, read from fra
 
 | Case | Jest + SWC | Vitest | Vitest vmForks | Rstest | Rstest vmForks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| backend | 1.00s | 1.64s | 🥈 0.86s | 1.58s | 🥇 0.80s |
-| barrel | 4.73s | 8.78s | 4.97s | 🥈 1.44s | 🥇 0.55s |
-| many-files | 🥈 5.69s | 33.40s | 7.38s | 23.70s | 🥇 4.19s |
-| minimal-node | 🥇 0.31s | 0.40s | 0.45s | 🥈 0.37s | 0.45s |
-| minimal-react | 🥈 0.62s | 0.79s | 0.86s | 🥇 0.60s | 0.66s |
-| module-graph | 🥈 2.89s | 8.72s | 4.39s | 4.32s | 🥇 2.15s |
-| react | 🥇 2.23s | 9.67s | 2.62s | 6.87s | 🥈 2.46s |
-| react (browser) | — | 🥇 4.64s | — | 🥈 6.18s | — |
-| startup | 🥇 0.42s | 0.81s | 0.61s | 0.69s | 🥈 0.50s |
+| backend | 🥈 1.18s | 1.89s | 1.34s | 1.80s | 🥇 0.94s |
+| barrel | 4.03s | 6.39s | 4.01s | 🥈 0.88s | 🥇 0.42s |
+| many-files | 🥈 5.68s | 35.40s | 9.17s | 21.82s | 🥇 5.30s |
+| minimal-node | 🥇 0.33s | 🥈 0.40s | 0.58s | 0.42s | 0.42s |
+| minimal-react | 🥇 0.69s | 🥈 0.86s | 0.90s | 1.17s | 1.14s |
+| module-graph | 🥈 1.77s | 5.07s | 2.41s | 2.51s | 🥇 1.40s |
+| react | 🥇 1.85s | 7.67s | 🥈 2.17s | 5.70s | 2.48s |
+| react (browser) | — | 🥇 5.56s | — | 🥈 7.46s | — |
+| startup | 🥇 0.42s | 0.65s | 0.56s | 0.52s | 🥈 0.50s |
 
 ### Memory (MiB, process-tree footprint peak)
 
 | Case | Jest + SWC | Vitest | Vitest vmForks | Rstest | Rstest vmForks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| backend | 224.96 | 🥈 155.92 | 294.32 | 🥇 153.89 | 324.47 |
-| barrel | 850.84 | 492.83 | 941.59 | 🥇 137.85 | 🥈 167.19 |
-| many-files | 452.49 | 🥇 156.11 | 468.53 | 🥈 222.49 | 449.20 |
-| minimal-node | 🥇 48.94 | 🥈 106.70 | 124.13 | 116.85 | 131.15 |
-| minimal-react | 🥇 131.29 | 🥈 245.36 | 254.40 | 278.85 | 286.72 |
-| module-graph | 531.51 | 🥇 235.44 | 557.13 | 🥈 262.30 | 516.08 |
-| react | 512.99 | 🥇 253.68 | 455.20 | 🥈 340.90 | 527.04 |
-| react (browser) | — | 🥈 796.67 | — | 🥇 357.22 | — |
-| startup | 🥇 62.01 | 🥈 111.35 | 131.07 | 116.63 | 140.04 |
+| backend | 226.48 | 🥈 153.66 | 294.02 | 🥇 151.65 | 314.25 |
+| barrel | 465.83 | 480.89 | 965.74 | 🥇 134.48 | 🥈 161.09 |
+| many-files | 454.05 | 🥇 156.03 | 465.75 | 🥈 204.89 | 441.64 |
+| minimal-node | 🥇 47.27 | 🥈 107.61 | 126.76 | 110.01 | 128.74 |
+| minimal-react | 🥇 134.25 | 🥈 242.49 | 259.96 | 301.57 | 309.42 |
+| module-graph | 537.29 | 🥈 235.78 | 568.11 | 🥇 231.59 | 489.66 |
+| react | 517.27 | 🥇 254.58 | 453.71 | 🥈 331.82 | 521.41 |
+| react (browser) | — | 🥈 798.15 | — | 🥇 402.18 | — |
+| startup | 🥇 61.40 | 🥈 112.29 | 130.48 | 117.22 | 139.12 |
 
 ## Rstest phase timings
 
@@ -115,40 +115,40 @@ Medians in seconds from the reporter. Build includes run preparation and compila
 
 | Cache / case | Pool | n | Build | Runtime | Process wall time |
 | --- | --- | --- | --- | --- | --- |
-| cold / backend | Rstest | 5 | 0.24 | 1.27 | 1.74 |
-| cold / backend | Rstest vmForks | 5 | 0.32 | 0.59 | 1.14 |
-| cold / barrel | Rstest | 5 | 0.18 | 1.26 | 1.79 |
-| cold / barrel | Rstest vmForks | 5 | 0.17 | 0.38 | 0.87 |
-| cold / many-files | Rstest | 5 | 0.47 | 20.51 | 21.36 |
-| cold / many-files | Rstest vmForks | 5 | 0.41 | 3.26 | 3.99 |
-| cold / minimal-node | Rstest | 5 | 0.03 | 0.11 | 0.34 |
-| cold / minimal-node | Rstest vmForks | 5 | 0.04 | 0.17 | 0.44 |
-| cold / minimal-react | Rstest | 5 | 0.00 | 0.34 | 0.93 |
-| cold / minimal-react | Rstest vmForks | 5 | 0.00 | 0.38 | 0.85 |
-| cold / module-graph | Rstest | 5 | 0.62 | 3.57 | 4.48 |
-| cold / module-graph | Rstest vmForks | 5 | 0.31 | 1.58 | 2.25 |
-| cold / react | Rstest | 5 | 0.01 | 5.93 | 6.70 |
-| cold / react | Rstest vmForks | 5 | 0.00 | 1.52 | 2.08 |
-| cold / react (browser) | Rstest | 5 | 0.79 | 5.44 | 7.01 |
-| cold / startup | Rstest | 5 | 0.07 | 0.38 | 0.77 |
-| cold / startup | Rstest vmForks | 5 | 0.05 | 0.25 | 0.58 |
-| warm / backend | Rstest | 5 | 0.06 | 1.30 | 1.58 |
-| warm / backend | Rstest vmForks | 5 | 0.06 | 0.54 | 0.80 |
-| warm / barrel | Rstest | 5 | 0.07 | 1.01 | 1.44 |
-| warm / barrel | Rstest vmForks | 5 | 0.08 | 0.27 | 0.55 |
-| warm / many-files | Rstest | 5 | 0.54 | 22.64 | 23.70 |
-| warm / many-files | Rstest vmForks | 5 | 0.61 | 3.32 | 4.19 |
-| warm / minimal-node | Rstest | 5 | 0.04 | 0.12 | 0.37 |
-| warm / minimal-node | Rstest vmForks | 5 | 0.04 | 0.18 | 0.45 |
-| warm / minimal-react | Rstest | 5 | 0.06 | 0.32 | 0.60 |
-| warm / minimal-react | Rstest vmForks | 5 | 0.06 | 0.39 | 0.66 |
-| warm / module-graph | Rstest | 5 | 0.43 | 3.50 | 4.32 |
-| warm / module-graph | Rstest vmForks | 5 | 0.63 | 1.34 | 2.15 |
-| warm / react | Rstest | 5 | 0.31 | 6.25 | 6.87 |
-| warm / react | Rstest vmForks | 5 | 0.38 | 1.80 | 2.46 |
-| warm / react (browser) | Rstest | 5 | 0.95 | 5.03 | 6.18 |
-| warm / startup | Rstest | 5 | 0.06 | 0.34 | 0.69 |
-| warm / startup | Rstest vmForks | 5 | 0.04 | 0.20 | 0.50 |
+| cold / backend | Rstest | 5 | 0.23 | 1.61 | 2.03 |
+| cold / backend | Rstest vmForks | 5 | 0.18 | 0.76 | 1.08 |
+| cold / barrel | Rstest | 5 | 0.21 | 0.66 | 1.06 |
+| cold / barrel | Rstest vmForks | 5 | 0.14 | 0.19 | 0.45 |
+| cold / many-files | Rstest | 5 | 0.71 | 16.45 | 17.72 |
+| cold / many-files | Rstest vmForks | 5 | 0.61 | 3.30 | 4.02 |
+| cold / minimal-node | Rstest | 5 | 0.15 | 0.12 | 0.51 |
+| cold / minimal-node | Rstest vmForks | 5 | 0.12 | 0.18 | 0.56 |
+| cold / minimal-react | Rstest | 5 | 0.69 | 0.43 | 1.31 |
+| cold / minimal-react | Rstest vmForks | 5 | 0.61 | 0.45 | 1.26 |
+| cold / module-graph | Rstest | 5 | 0.23 | 2.13 | 2.47 |
+| cold / module-graph | Rstest vmForks | 5 | 0.25 | 1.00 | 1.37 |
+| cold / react | Rstest | 5 | 0.71 | 5.12 | 6.10 |
+| cold / react | Rstest vmForks | 5 | 0.65 | 1.44 | 2.27 |
+| cold / react (browser) | Rstest | 5 | 0.72 | 5.83 | 7.33 |
+| cold / startup | Rstest | 5 | 0.13 | 0.27 | 0.54 |
+| cold / startup | Rstest vmForks | 5 | 0.10 | 0.19 | 0.44 |
+| warm / backend | Rstest | 5 | 0.21 | 1.48 | 1.80 |
+| warm / backend | Rstest vmForks | 5 | 0.17 | 0.64 | 0.94 |
+| warm / barrel | Rstest | 5 | 0.11 | 0.64 | 0.88 |
+| warm / barrel | Rstest vmForks | 5 | 0.11 | 0.19 | 0.42 |
+| warm / many-files | Rstest | 5 | 0.85 | 20.83 | 21.82 |
+| warm / many-files | Rstest vmForks | 5 | 0.67 | 4.41 | 5.30 |
+| warm / minimal-node | Rstest | 5 | 0.14 | 0.12 | 0.42 |
+| warm / minimal-node | Rstest vmForks | 5 | 0.11 | 0.17 | 0.42 |
+| warm / minimal-react | Rstest | 5 | 0.57 | 0.39 | 1.17 |
+| warm / minimal-react | Rstest vmForks | 5 | 0.55 | 0.43 | 1.14 |
+| warm / module-graph | Rstest | 5 | 0.20 | 2.17 | 2.51 |
+| warm / module-graph | Rstest vmForks | 5 | 0.24 | 1.03 | 1.40 |
+| warm / react | Rstest | 5 | 0.80 | 4.86 | 5.70 |
+| warm / react | Rstest vmForks | 5 | 0.92 | 1.43 | 2.48 |
+| warm / react (browser) | Rstest | 5 | 0.76 | 6.32 | 7.46 |
+| warm / startup | Rstest | 5 | 0.11 | 0.28 | 0.52 |
+| warm / startup | Rstest vmForks | 5 | 0.13 | 0.20 | 0.50 |
 
 ## Samples and provenance
 

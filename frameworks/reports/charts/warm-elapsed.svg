@@ -11,91 +11,91 @@
 <rect x="384" y="0" width="10" height="10" rx="2" fill="#8fb5f7"/>
 <text x="399" y="5" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">Rstest vmForks</text>
 <text x="0" y="36" dominant-baseline="central" fill="#848d97" font-weight="600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">Backend</text>
-<rect x="0" y="44" width="222.16" height="10" rx="2" fill="#d9644f"/>
-<text x="228.16" y="49" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1.00s</text>
-<rect x="0" y="57" width="364.62" height="10" rx="2" fill="#6aa84f"/>
-<text x="370.62" y="62" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1.64s</text>
-<rect x="0" y="70" width="191.53" height="10" rx="2" fill="#b3cc57"/>
-<text x="197.53" y="75" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.86s</text>
-<rect x="0" y="83" width="351.65" height="10" rx="2" fill="#3d7bf0"/>
-<text x="357.65" y="88" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1.58s</text>
-<rect x="0" y="96" width="179.14" height="10" rx="2" fill="#8fb5f7"/>
-<text x="185.14" y="101" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.80s</text>
+<rect x="0" y="44" width="225.40" height="10" rx="2" fill="#d9644f"/>
+<text x="231.40" y="49" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1.18s</text>
+<rect x="0" y="57" width="359.97" height="10" rx="2" fill="#6aa84f"/>
+<text x="365.97" y="62" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1.89s</text>
+<rect x="0" y="70" width="255.84" height="10" rx="2" fill="#b3cc57"/>
+<text x="261.84" y="75" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1.34s</text>
+<rect x="0" y="83" width="343.25" height="10" rx="2" fill="#3d7bf0"/>
+<text x="349.25" y="88" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1.80s</text>
+<rect x="0" y="96" width="180.00" height="10" rx="2" fill="#8fb5f7"/>
+<text x="186.00" y="101" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.94s</text>
 <text x="0" y="142" dominant-baseline="central" fill="#848d97" font-weight="600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">Barrel</text>
-<rect x="0" y="150" width="287.74" height="10" rx="2" fill="#d9644f"/>
-<text x="293.74" y="155" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">4.73s</text>
-<rect x="0" y="163" width="534.77" height="10" rx="2" fill="#6aa84f"/>
-<text x="540.77" y="168" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">8.78s</text>
-<rect x="0" y="176" width="302.48" height="10" rx="2" fill="#b3cc57"/>
-<text x="308.48" y="181" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">4.97s</text>
-<rect x="0" y="189" width="87.54" height="10" rx="2" fill="#3d7bf0"/>
-<text x="93.54" y="194" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1.44s</text>
-<rect x="0" y="202" width="33.20" height="10" rx="2" fill="#8fb5f7"/>
-<text x="39.20" y="207" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.55s</text>
+<rect x="0" y="150" width="308.23" height="10" rx="2" fill="#d9644f"/>
+<text x="314.23" y="155" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">4.03s</text>
+<rect x="0" y="163" width="488.87" height="10" rx="2" fill="#6aa84f"/>
+<text x="494.87" y="168" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">6.39s</text>
+<rect x="0" y="176" width="307.09" height="10" rx="2" fill="#b3cc57"/>
+<text x="313.09" y="181" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">4.01s</text>
+<rect x="0" y="189" width="67.21" height="10" rx="2" fill="#3d7bf0"/>
+<text x="73.21" y="194" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.88s</text>
+<rect x="0" y="202" width="32.02" height="10" rx="2" fill="#8fb5f7"/>
+<text x="38.02" y="207" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.42s</text>
 <text x="0" y="248" dominant-baseline="central" fill="#848d97" font-weight="600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">Many files</text>
-<rect x="0" y="256" width="114.20" height="10" rx="2" fill="#d9644f"/>
-<text x="120.20" y="261" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">5.69s</text>
+<rect x="0" y="256" width="107.46" height="10" rx="2" fill="#d9644f"/>
+<text x="113.46" y="261" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">5.68s</text>
 <rect x="0" y="269" width="670.00" height="10" rx="2" fill="#6aa84f"/>
-<text x="676.00" y="274" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">33.4s</text>
-<rect x="0" y="282" width="147.99" height="10" rx="2" fill="#b3cc57"/>
-<text x="153.99" y="287" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">7.38s</text>
-<rect x="0" y="295" width="475.57" height="10" rx="2" fill="#3d7bf0"/>
-<text x="481.57" y="300" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">23.7s</text>
-<rect x="0" y="308" width="84.01" height="10" rx="2" fill="#8fb5f7"/>
-<text x="90.01" y="313" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">4.19s</text>
+<text x="676.00" y="274" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">35.4s</text>
+<rect x="0" y="282" width="173.47" height="10" rx="2" fill="#b3cc57"/>
+<text x="179.47" y="287" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">9.17s</text>
+<rect x="0" y="295" width="412.88" height="10" rx="2" fill="#3d7bf0"/>
+<text x="418.88" y="300" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">21.8s</text>
+<rect x="0" y="308" width="100.35" height="10" rx="2" fill="#8fb5f7"/>
+<text x="106.35" y="313" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">5.30s</text>
 <text x="0" y="354" dominant-baseline="central" fill="#848d97" font-weight="600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">Node · 2 files</text>
-<rect x="0" y="362" width="163.08" height="10" rx="2" fill="#d9644f"/>
-<text x="169.08" y="367" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.31s</text>
-<rect x="0" y="375" width="205.80" height="10" rx="2" fill="#6aa84f"/>
-<text x="211.80" y="380" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.40s</text>
-<rect x="0" y="388" width="233.94" height="10" rx="2" fill="#b3cc57"/>
-<text x="239.94" y="393" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.45s</text>
-<rect x="0" y="401" width="190.62" height="10" rx="2" fill="#3d7bf0"/>
-<text x="196.62" y="406" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.37s</text>
-<rect x="0" y="414" width="234.50" height="10" rx="2" fill="#8fb5f7"/>
-<text x="240.50" y="419" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.45s</text>
+<rect x="0" y="362" width="133.60" height="10" rx="2" fill="#d9644f"/>
+<text x="139.60" y="367" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.33s</text>
+<rect x="0" y="375" width="163.23" height="10" rx="2" fill="#6aa84f"/>
+<text x="169.23" y="380" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.40s</text>
+<rect x="0" y="388" width="234.50" height="10" rx="2" fill="#b3cc57"/>
+<text x="240.50" y="393" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.58s</text>
+<rect x="0" y="401" width="171.98" height="10" rx="2" fill="#3d7bf0"/>
+<text x="177.98" y="406" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.42s</text>
+<rect x="0" y="414" width="172.65" height="10" rx="2" fill="#8fb5f7"/>
+<text x="178.65" y="419" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.42s</text>
 <text x="0" y="460" dominant-baseline="central" fill="#848d97" font-weight="600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">React · 2 files</text>
-<rect x="0" y="468" width="217.31" height="10" rx="2" fill="#d9644f"/>
-<text x="223.31" y="473" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.62s</text>
-<rect x="0" y="481" width="275.10" height="10" rx="2" fill="#6aa84f"/>
-<text x="281.10" y="486" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.79s</text>
-<rect x="0" y="494" width="299.21" height="10" rx="2" fill="#b3cc57"/>
-<text x="305.21" y="499" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.86s</text>
-<rect x="0" y="507" width="208.85" height="10" rx="2" fill="#3d7bf0"/>
-<text x="214.85" y="512" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.60s</text>
-<rect x="0" y="520" width="230.84" height="10" rx="2" fill="#8fb5f7"/>
-<text x="236.84" y="525" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.66s</text>
+<rect x="0" y="468" width="181.14" height="10" rx="2" fill="#d9644f"/>
+<text x="187.14" y="473" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.69s</text>
+<rect x="0" y="481" width="228.14" height="10" rx="2" fill="#6aa84f"/>
+<text x="234.14" y="486" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.86s</text>
+<rect x="0" y="494" width="238.14" height="10" rx="2" fill="#b3cc57"/>
+<text x="244.14" y="499" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.90s</text>
+<rect x="0" y="507" width="309.49" height="10" rx="2" fill="#3d7bf0"/>
+<text x="315.49" y="512" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1.17s</text>
+<rect x="0" y="520" width="302.26" height="10" rx="2" fill="#8fb5f7"/>
+<text x="308.26" y="525" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1.14s</text>
 <text x="0" y="566" dominant-baseline="central" fill="#848d97" font-weight="600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">Module graph</text>
-<rect x="0" y="574" width="176.78" height="10" rx="2" fill="#d9644f"/>
-<text x="182.78" y="579" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">2.89s</text>
-<rect x="0" y="587" width="534.07" height="10" rx="2" fill="#6aa84f"/>
-<text x="540.07" y="592" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">8.72s</text>
-<rect x="0" y="600" width="268.81" height="10" rx="2" fill="#b3cc57"/>
-<text x="274.81" y="605" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">4.39s</text>
-<rect x="0" y="613" width="264.51" height="10" rx="2" fill="#3d7bf0"/>
-<text x="270.51" y="618" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">4.32s</text>
-<rect x="0" y="626" width="131.75" height="10" rx="2" fill="#8fb5f7"/>
-<text x="137.75" y="631" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">2.15s</text>
+<rect x="0" y="574" width="162.11" height="10" rx="2" fill="#d9644f"/>
+<text x="168.11" y="579" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1.77s</text>
+<rect x="0" y="587" width="464.49" height="10" rx="2" fill="#6aa84f"/>
+<text x="470.49" y="592" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">5.07s</text>
+<rect x="0" y="600" width="220.36" height="10" rx="2" fill="#b3cc57"/>
+<text x="226.36" y="605" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">2.41s</text>
+<rect x="0" y="613" width="230.25" height="10" rx="2" fill="#3d7bf0"/>
+<text x="236.25" y="618" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">2.51s</text>
+<rect x="0" y="626" width="128.25" height="10" rx="2" fill="#8fb5f7"/>
+<text x="134.25" y="631" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1.40s</text>
 <text x="0" y="672" dominant-baseline="central" fill="#848d97" font-weight="600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">React + jsdom</text>
-<rect x="0" y="680" width="125.87" height="10" rx="2" fill="#d9644f"/>
-<text x="131.87" y="685" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">2.23s</text>
-<rect x="0" y="693" width="544.46" height="10" rx="2" fill="#6aa84f"/>
-<text x="550.46" y="698" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">9.67s</text>
-<rect x="0" y="706" width="147.53" height="10" rx="2" fill="#b3cc57"/>
-<text x="153.53" y="711" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">2.62s</text>
-<rect x="0" y="719" width="387.23" height="10" rx="2" fill="#3d7bf0"/>
-<text x="393.23" y="724" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">6.87s</text>
-<rect x="0" y="732" width="138.42" height="10" rx="2" fill="#8fb5f7"/>
-<text x="144.42" y="737" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">2.46s</text>
+<rect x="0" y="680" width="122.84" height="10" rx="2" fill="#d9644f"/>
+<text x="128.84" y="685" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1.85s</text>
+<rect x="0" y="693" width="508.17" height="10" rx="2" fill="#6aa84f"/>
+<text x="514.17" y="698" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">7.67s</text>
+<rect x="0" y="706" width="144.10" height="10" rx="2" fill="#b3cc57"/>
+<text x="150.10" y="711" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">2.17s</text>
+<rect x="0" y="719" width="377.99" height="10" rx="2" fill="#3d7bf0"/>
+<text x="383.99" y="724" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">5.70s</text>
+<rect x="0" y="732" width="164.16" height="10" rx="2" fill="#8fb5f7"/>
+<text x="170.16" y="737" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">2.48s</text>
 <text x="0" y="778" dominant-baseline="central" fill="#848d97" font-weight="600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">Node startup</text>
-<rect x="0" y="786" width="154.18" height="10" rx="2" fill="#d9644f"/>
-<text x="160.18" y="791" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.42s</text>
-<rect x="0" y="799" width="292.81" height="10" rx="2" fill="#6aa84f"/>
-<text x="298.81" y="804" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.81s</text>
-<rect x="0" y="812" width="223.25" height="10" rx="2" fill="#b3cc57"/>
-<text x="229.25" y="817" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.61s</text>
-<rect x="0" y="825" width="251.80" height="10" rx="2" fill="#3d7bf0"/>
-<text x="257.80" y="830" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.69s</text>
-<rect x="0" y="838" width="182.43" height="10" rx="2" fill="#8fb5f7"/>
-<text x="188.43" y="843" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.50s</text>
+<rect x="0" y="786" width="159.31" height="10" rx="2" fill="#d9644f"/>
+<text x="165.31" y="791" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.42s</text>
+<rect x="0" y="799" width="246.97" height="10" rx="2" fill="#6aa84f"/>
+<text x="252.97" y="804" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.65s</text>
+<rect x="0" y="812" width="213.95" height="10" rx="2" fill="#b3cc57"/>
+<text x="219.95" y="817" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.56s</text>
+<rect x="0" y="825" width="197.37" height="10" rx="2" fill="#3d7bf0"/>
+<text x="203.37" y="830" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.52s</text>
+<rect x="0" y="838" width="189.48" height="10" rx="2" fill="#8fb5f7"/>
+<text x="195.48" y="843" dominant-baseline="central" fill="#848d97" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">0.50s</text>
 </svg>
