@@ -8,11 +8,11 @@ For Jest / Vitest / Rstest comparisons, see the [main README](../README.md).
 
 <!-- benchmark:versions:start -->
 
-Source: [GitHub Actions](https://github.com/rstackjs/rstest-benchmarks/actions/runs/44705238824), commit `ac4d313ba287853df47348ad44b1f1f2f6b11a5b`, attempt 1.
+Source: [GitHub Actions](https://github.com/rstackjs/rstest-benchmarks/actions/runs/48008972824), commit `49b8fb63eff9a03e78ab8661aa7115f3a9a285ab`, attempt 1.
 
-Sources: baseline: **0.12.6** (npm); candidate: **1.0.0-beta.0** (npm). Measured 2026-11-20 (UTC); Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64, Node v26.13.0.
+Sources: baseline: **1.0.0-beta.1** (npm); candidate: **1.0.0-beta.2** (npm). Measured 2026-12-08 (UTC); Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64, Node v26.13.0.
 
-1 warmup(s) and **6 timed runs per supported case**; medians are reported. 10 selected cases. Every candidate percentage is relative to the baseline; negative means less elapsed time.
+1 warmup(s) and **6 timed runs per supported case**; medians are reported. 13 selected cases. Every candidate percentage is relative to the baseline; negative means less elapsed time.
 
 Sources run sequentially in rotating case/round order. For cases supported by all sources, each source occupies every order position equally often. Node compile cache is disabled. Rstest build and sequencing caches are cleared before each fixture's warmups and retained during measurement. Workload dependency graphs match. Background load and OS page cache are not controlled.
 
@@ -28,18 +28,21 @@ Bold marks the lowest comparable median. Candidate Δ shows the change from base
 <details>
 <summary>Table data and comparison notes</summary>
 
-| Case | baseline: 0.12.6 | candidate: 1.0.0-beta.0 | Δ |
+| Case | baseline: 1.0.0-beta.1 | candidate: 1.0.0-beta.2 | Δ |
 | --- | --- | --- | --- |
-| Node startup and utilities | 0.73s | 0.66s | -9.63% |
-| Node module graph | 2.63s | 2.32s | -11.59% |
-| Node dependencies and service logic | 1.85s | 1.67s | -9.79% |
-| React + jsdom | 9.53s | 10.06s | +5.53% |
-| React + happy-dom | 5.33s | 4.66s | -12.60% |
-| React + browser mode | 5.33s | 5.12s | -3.89% |
-| Vue + jsdom | 6.88s | 6.76s | -1.73% |
-| Vue + happy-dom | 3.73s | 3.44s | -7.76% |
-| Vue + browser mode | 3.71s | 3.59s | -3.32% |
-| barrel graph · medium | 1.60s | 1.47s | -8.45% |
+| Node · 2 files | 0.42s | 0.40s | -3.66% |
+| React · 2 files | 1.83s | 2.11s | +15.27% |
+| Node startup and utilities | 0.59s | 0.58s | -2.66% |
+| Many files | 20.69s | 20.91s | +1.02% |
+| Module graph | 2.74s | 2.83s | +3.59% |
+| Node dependencies and service logic | 1.88s | 1.83s | -2.71% |
+| React + jsdom | 10.53s | 11.34s | +7.69% |
+| React + happy-dom | 5.32s | 5.24s | -1.48% |
+| React + browser mode | 5.05s | 5.88s | +16.56% |
+| Vue + jsdom | 8.06s | 8.37s | +3.85% |
+| Vue + happy-dom | 3.62s | 3.93s | +8.57% |
+| Vue + browser mode | 4.94s | 4.89s | -0.95% |
+| barrel graph · large | 1.29s | 1.28s | -0.85% |
 
 </details>
 
@@ -53,18 +56,21 @@ Bold marks the lowest comparable median. Candidate Δ shows the change from base
 <details>
 <summary>Table data and comparison notes</summary>
 
-| Case | baseline: 0.12.6 | candidate: 1.0.0-beta.0 | Δ |
+| Case | baseline: 1.0.0-beta.1 | candidate: 1.0.0-beta.2 | Δ |
 | --- | --- | --- | --- |
-| Node startup and utilities | 117.84 | 119.55 | +1.45% |
-| Node module graph | 153.94 | 153.40 | -0.35% |
-| Node dependencies and service logic | 167.37 | 162.41 | -2.97% |
-| React + jsdom | 606.41 | 415.84 | -31.43% |
-| React + happy-dom | 368.80 | 298.77 | -18.99% |
-| React + browser mode | 365.66 | 402.40 | +10.05% |
-| Vue + jsdom | 597.86 | 423.86 | -29.10% |
-| Vue + happy-dom | 348.01 | 284.52 | -18.25% |
-| Vue + browser mode | 343.91 | 385.89 | +12.21% |
-| barrel graph · medium | 137.63 | 137.64 | +0.00% |
+| Node · 2 files | 114.25 | 118.55 | +3.77% |
+| React · 2 files | 414.22 | 401.34 | -3.11% |
+| Node startup and utilities | 117.01 | 125.56 | +7.31% |
+| Many files | 208.10 | 208.08 | -0.01% |
+| Module graph | 261.40 | 259.32 | -0.80% |
+| Node dependencies and service logic | 159.31 | 159.96 | +0.41% |
+| React + jsdom | 426.80 | 421.40 | -1.26% |
+| React + happy-dom | 304.92 | 283.15 | -7.14% |
+| React + browser mode | 408.38 | 414.73 | +1.56% |
+| Vue + jsdom | 410.25 | 422.92 | +3.09% |
+| Vue + happy-dom | 271.47 | 285.63 | +5.22% |
+| Vue + browser mode | 388.17 | 390.70 | +0.65% |
+| barrel graph · large | 143.34 | 139.92 | -2.38% |
 
 </details>
 
