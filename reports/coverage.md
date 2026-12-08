@@ -1,8 +1,8 @@
-# coverage: 0.12.6 vs 1.0.0-beta.2
+# coverage: 1.0.0-beta.1 vs 1.0.0-beta.2
 
-Source: [GitHub Actions](https://github.com/rstackjs/rstest-benchmarks/actions/runs/47978166492), commit `c24ffebf53c45a55a267814d077dd4fb92549578`, attempt 1.
+Source: [GitHub Actions](https://github.com/rstackjs/rstest-benchmarks/actions/runs/47762317300), commit `c24ffebf53c45a55a267814d077dd4fb92549578`, attempt 1.
 
-Sources: baseline: **0.12.6** (npm); candidate: **1.0.0-beta.2** (npm). Measured 2026-12-08 (UTC); Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64, Node v26.13.0.
+Sources: baseline: **1.0.0-beta.1** (npm); candidate: **1.0.0-beta.2** (npm). Measured 2026-12-07 (UTC); Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64, Node v26.13.0.
 
 1 warmup(s) and **6 timed runs per supported case**; medians are reported. 15 selected cases. Every candidate percentage is relative to the baseline; negative means less elapsed time.
 
@@ -14,43 +14,43 @@ Generated from raw samples. Change = (candidate / baseline − 1) × 100%; negat
 
 ### Elapsed time (s)
 
-| Case | baseline: 0.12.6 | candidate: 1.0.0-beta.2 |
+| Case | baseline: 1.0.0-beta.1 | candidate: 1.0.0-beta.2 |
 | --- | --- | --- |
-| Node module graph / none | 4.82s | **🏆 3.61s** (-25.06%) |
-| Node module graph / v8 | 7.24s | **🏆 6.15s** (-15.01%) |
-| Node module graph / istanbul | 5.19s | **🏆 4.61s** (-11.29%) |
-| Node dependencies and service logic / none | 2.49s | **🏆 2.05s** (-17.86%) |
-| Node dependencies and service logic / v8 | 3.00s | **🏆 2.88s** (-4.07%) |
-| Node dependencies and service logic / istanbul | 2.48s | **🏆 2.32s** (-6.15%) |
-| React + jsdom / none | 10.63s | **🏆 9.63s** (-9.44%) |
-| React + jsdom / v8 | **🏆 10.50s** | 10.51s (+0.14%) |
-| React + jsdom / istanbul | **🏆 9.86s** | 9.90s (+0.35%) |
-| barrel graph · medium / none | 1.33s | **🏆 1.24s** (-7.00%) |
-| barrel graph · medium / v8 | **🏆 1.75s** | 1.79s (+2.15%) |
-| barrel graph · medium / istanbul | 1.48s | **🏆 1.36s** (-7.88%) |
-| barrel graph · large / none | 1.26s | **🏆 1.15s** (-8.90%) |
-| barrel graph · large / v8 | 1.78s | **🏆 1.71s** (-4.27%) |
-| barrel graph · large / istanbul | 1.45s | **🏆 1.20s** (-16.74%) |
+| Node module graph / none | 2.54s | **🏆 2.51s** (-1.33%) |
+| Node module graph / v8 | **🏆 3.49s** | 3.85s (+10.47%) |
+| Node module graph / istanbul | 3.16s | **🏆 3.08s** (-2.47%) |
+| Node dependencies and service logic / none | **🏆 1.62s** | 1.72s (+5.99%) |
+| Node dependencies and service logic / v8 | **🏆 2.09s** | 2.36s (+13.02%) |
+| Node dependencies and service logic / istanbul | 2.04s | **🏆 1.78s** (-12.68%) |
+| React + jsdom / none | **🏆 9.66s** | 9.69s (+0.36%) |
+| React + jsdom / v8 | **🏆 12.13s** | 13.06s (+7.61%) |
+| React + jsdom / istanbul | 9.61s | **🏆 9.38s** (-2.34%) |
+| barrel graph · medium / none | **🏆 1.72s** | 2.01s (+16.99%) |
+| barrel graph · medium / v8 | **🏆 2.64s** | 2.66s (+0.78%) |
+| barrel graph · medium / istanbul | **🏆 1.90s** | 1.96s (+2.88%) |
+| barrel graph · large / none | 1.43s | **🏆 1.40s** (-2.71%) |
+| barrel graph · large / v8 | **🏆 1.86s** | 2.06s (+10.68%) |
+| barrel graph · large / istanbul | **🏆 1.51s** | 1.61s (+6.40%) |
 
 ### Memory comparison (MiB, peak process-tree footprint)
 
-| Case | baseline: 0.12.6 | candidate: 1.0.0-beta.2 |
+| Case | baseline: 1.0.0-beta.1 | candidate: 1.0.0-beta.2 |
 | --- | --- | --- |
-| Node module graph / none | 155.21 | **🏆 152.68** (-1.63%) |
-| Node module graph / v8 | 213.54 | **🏆 210.95** (-1.21%) |
-| Node module graph / istanbul | 244.12 | **🏆 200.91** (-17.70%) |
-| Node dependencies and service logic / none | 166.08 | **🏆 157.85** (-4.96%) |
-| Node dependencies and service logic / v8 | 179.15 | **🏆 176.13** (-1.69%) |
-| Node dependencies and service logic / istanbul | 194.64 | **🏆 190.64** (-2.05%) |
-| React + jsdom / none | 596.85 | **🏆 412.24** (-30.93%) |
-| React + jsdom / v8 | 602.03 | **🏆 421.31** (-30.02%) |
-| React + jsdom / istanbul | 618.40 | **🏆 441.48** (-28.61%) |
-| barrel graph · medium / none | 137.97 | **🏆 131.10** (-4.98%) |
-| barrel graph · medium / v8 | **🏆 147.81** | 148.18 (+0.25%) |
-| barrel graph · medium / istanbul | 169.80 | **🏆 163.84** (-3.50%) |
-| barrel graph · large / none | 144.27 | **🏆 143.32** (-0.66%) |
-| barrel graph · large / v8 | **🏆 156.74** | 160.40 (+2.34%) |
-| barrel graph · large / istanbul | **🏆 177.89** | 179.02 (+0.64%) |
+| Node module graph / none | 153.61 | **🏆 151.64** (-1.28%) |
+| Node module graph / v8 | 222.65 | **🏆 205.54** (-7.69%) |
+| Node module graph / istanbul | 224.04 | **🏆 198.73** (-11.30%) |
+| Node dependencies and service logic / none | 164.97 | **🏆 158.70** (-3.80%) |
+| Node dependencies and service logic / v8 | **🏆 175.03** | 176.27 (+0.71%) |
+| Node dependencies and service logic / istanbul | 196.95 | **🏆 190.18** (-3.44%) |
+| React + jsdom / none | 431.26 | **🏆 424.39** (-1.59%) |
+| React + jsdom / v8 | **🏆 415.63** | 421.46 (+1.40%) |
+| React + jsdom / istanbul | **🏆 446.58** | 454.87 (+1.86%) |
+| barrel graph · medium / none | 137.08 | **🏆 133.09** (-2.91%) |
+| barrel graph · medium / v8 | 147.91 | **🏆 146.75** (-0.79%) |
+| barrel graph · medium / istanbul | 170.26 | **🏆 166.63** (-2.13%) |
+| barrel graph · large / none | **🏆 143.83** | 145.73 (+1.32%) |
+| barrel graph · large / v8 | **🏆 153.83** | 158.45 (+3.00%) |
+| barrel graph · large / istanbul | **🏆 173.62** | 176.11 (+1.44%) |
 
 ## Variability
 
@@ -58,36 +58,36 @@ MAD is unscaled. CV uses sample standard deviation (n − 1). Evaluate CV togeth
 
 | Case | Column | Status | n | Median | Min–max | MAD | SD | CV | Files | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Node module graph / none | baseline: 0.12.6 | passed | 6 | 4.82s | 4.33s–5.64s | 0.43s | 0.53s | 10.93% | 40 | 122 |
-| Node module graph / none | candidate: 1.0.0-beta.2 | passed | 6 | 3.61s | 3.36s–4.05s | 0.18s | 0.25s | 6.99% | 40 | 122 |
-| Node module graph / v8 | baseline: 0.12.6 | passed | 6 | 7.24s | 5.24s–7.88s | 0.46s | 1.04s | 15.26% | 40 | 122 |
-| Node module graph / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 6.15s | 5.50s–6.75s | 0.44s | 0.50s | 8.22% | 40 | 122 |
-| Node module graph / istanbul | baseline: 0.12.6 | passed | 6 | 5.19s | 4.54s–5.58s | 0.24s | 0.38s | 7.24% | 40 | 122 |
-| Node module graph / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 4.61s | 4.00s–5.21s | 0.30s | 0.44s | 9.73% | 40 | 122 |
-| Node dependencies and service logic / none | baseline: 0.12.6 | passed | 6 | 2.49s | 1.82s–2.67s | 0.15s | 0.36s | 15.57% | 16 | 45 |
-| Node dependencies and service logic / none | candidate: 1.0.0-beta.2 | passed | 6 | 2.05s | 1.87s–3.66s | 0.14s | 0.68s | 29.38% | 16 | 45 |
-| Node dependencies and service logic / v8 | baseline: 0.12.6 | passed | 6 | 3.00s | 2.65s–3.33s | 0.16s | 0.25s | 8.44% | 16 | 45 |
-| Node dependencies and service logic / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 2.88s | 2.41s–3.16s | 0.14s | 0.26s | 9.10% | 16 | 45 |
-| Node dependencies and service logic / istanbul | baseline: 0.12.6 | passed | 6 | 2.48s | 2.21s–3.15s | 0.11s | 0.32s | 12.77% | 16 | 45 |
-| Node dependencies and service logic / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 2.32s | 1.74s–2.48s | 0.08s | 0.27s | 12.15% | 16 | 45 |
-| React + jsdom / none | baseline: 0.12.6 | passed | 6 | 10.63s | 8.21s–12.87s | 0.96s | 1.62s | 15.10% | 30 | 54 |
-| React + jsdom / none | candidate: 1.0.0-beta.2 | passed | 6 | 9.63s | 8.42s–11.81s | 0.60s | 1.21s | 12.59% | 30 | 54 |
-| React + jsdom / v8 | baseline: 0.12.6 | passed | 6 | 10.50s | 9.30s–11.67s | 0.89s | 1.00s | 9.45% | 30 | 54 |
-| React + jsdom / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 10.51s | 8.66s–11.36s | 0.77s | 1.20s | 11.86% | 30 | 54 |
-| React + jsdom / istanbul | baseline: 0.12.6 | passed | 6 | 9.86s | 8.63s–11.72s | 0.39s | 1.02s | 10.16% | 30 | 54 |
-| React + jsdom / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 9.90s | 7.34s–11.19s | 1.02s | 1.52s | 15.79% | 30 | 54 |
-| barrel graph · medium / none | baseline: 0.12.6 | passed | 6 | 1.33s | 1.29s–1.71s | 0.04s | 0.16s | 11.47% | 20 | 40 |
-| barrel graph · medium / none | candidate: 1.0.0-beta.2 | passed | 6 | 1.24s | 1.00s–1.46s | 0.04s | 0.15s | 11.77% | 20 | 40 |
-| barrel graph · medium / v8 | baseline: 0.12.6 | passed | 6 | 1.75s | 1.59s–2.07s | 0.06s | 0.16s | 9.07% | 20 | 40 |
-| barrel graph · medium / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 1.79s | 1.51s–2.10s | 0.16s | 0.22s | 12.42% | 20 | 40 |
-| barrel graph · medium / istanbul | baseline: 0.12.6 | passed | 6 | 1.48s | 1.28s–2.46s | 0.04s | 0.43s | 26.54% | 20 | 40 |
-| barrel graph · medium / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 1.36s | 1.20s–1.99s | 0.11s | 0.30s | 20.16% | 20 | 40 |
-| barrel graph · large / none | baseline: 0.12.6 | passed | 6 | 1.26s | 1.11s–1.63s | 0.14s | 0.20s | 15.44% | 20 | 40 |
-| barrel graph · large / none | candidate: 1.0.0-beta.2 | passed | 6 | 1.15s | 1.06s–1.29s | 0.08s | 0.10s | 8.42% | 20 | 40 |
-| barrel graph · large / v8 | baseline: 0.12.6 | passed | 6 | 1.78s | 1.49s–1.99s | 0.09s | 0.17s | 9.81% | 20 | 40 |
-| barrel graph · large / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 1.71s | 1.40s–2.23s | 0.11s | 0.28s | 16.02% | 20 | 40 |
-| barrel graph · large / istanbul | baseline: 0.12.6 | passed | 6 | 1.45s | 1.20s–1.75s | 0.16s | 0.20s | 14.14% | 20 | 40 |
-| barrel graph · large / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 1.20s | 1.16s–1.65s | 0.04s | 0.19s | 14.74% | 20 | 40 |
+| Node module graph / none | baseline: 1.0.0-beta.1 | passed | 6 | 2.54s | 2.21s–2.83s | 0.02s | 0.20s | 7.80% | 40 | 122 |
+| Node module graph / none | candidate: 1.0.0-beta.2 | passed | 6 | 2.51s | 2.19s–2.87s | 0.11s | 0.23s | 8.97% | 40 | 122 |
+| Node module graph / v8 | baseline: 1.0.0-beta.1 | passed | 6 | 3.49s | 3.06s–4.30s | 0.18s | 0.42s | 11.78% | 40 | 122 |
+| Node module graph / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 3.85s | 3.44s–5.01s | 0.33s | 0.60s | 15.15% | 40 | 122 |
+| Node module graph / istanbul | baseline: 1.0.0-beta.1 | passed | 6 | 3.16s | 2.79s–3.92s | 0.10s | 0.38s | 11.93% | 40 | 122 |
+| Node module graph / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 3.08s | 2.50s–3.48s | 0.26s | 0.36s | 12.05% | 40 | 122 |
+| Node dependencies and service logic / none | baseline: 1.0.0-beta.1 | passed | 6 | 1.62s | 1.34s–2.15s | 0.16s | 0.29s | 17.48% | 16 | 45 |
+| Node dependencies and service logic / none | candidate: 1.0.0-beta.2 | passed | 6 | 1.72s | 1.43s–2.01s | 0.16s | 0.22s | 12.76% | 16 | 45 |
+| Node dependencies and service logic / v8 | baseline: 1.0.0-beta.1 | passed | 6 | 2.09s | 2.01s–3.28s | 0.06s | 0.50s | 21.25% | 16 | 45 |
+| Node dependencies and service logic / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 2.36s | 2.06s–3.43s | 0.26s | 0.53s | 20.75% | 16 | 45 |
+| Node dependencies and service logic / istanbul | baseline: 1.0.0-beta.1 | passed | 6 | 2.04s | 1.65s–2.70s | 0.33s | 0.42s | 19.75% | 16 | 45 |
+| Node dependencies and service logic / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 1.78s | 1.42s–3.13s | 0.35s | 0.65s | 33.02% | 16 | 45 |
+| React + jsdom / none | baseline: 1.0.0-beta.1 | passed | 6 | 9.66s | 8.00s–10.56s | 0.69s | 1.02s | 10.90% | 30 | 54 |
+| React + jsdom / none | candidate: 1.0.0-beta.2 | passed | 6 | 9.69s | 7.50s–10.56s | 0.54s | 1.21s | 13.13% | 30 | 54 |
+| React + jsdom / v8 | baseline: 1.0.0-beta.1 | passed | 6 | 12.13s | 10.27s–14.26s | 1.34s | 1.57s | 12.84% | 30 | 54 |
+| React + jsdom / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 13.06s | 10.63s–15.67s | 0.90s | 1.73s | 13.48% | 30 | 54 |
+| React + jsdom / istanbul | baseline: 1.0.0-beta.1 | passed | 6 | 9.61s | 8.85s–10.64s | 0.60s | 0.72s | 7.39% | 30 | 54 |
+| React + jsdom / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 9.38s | 8.23s–12.44s | 0.47s | 1.43s | 14.66% | 30 | 54 |
+| barrel graph · medium / none | baseline: 1.0.0-beta.1 | passed | 6 | 1.72s | 1.34s–2.22s | 0.24s | 0.34s | 19.02% | 20 | 40 |
+| barrel graph · medium / none | candidate: 1.0.0-beta.2 | passed | 6 | 2.01s | 1.53s–2.26s | 0.18s | 0.28s | 14.32% | 20 | 40 |
+| barrel graph · medium / v8 | baseline: 1.0.0-beta.1 | passed | 6 | 2.64s | 1.82s–2.75s | 0.09s | 0.36s | 14.73% | 20 | 40 |
+| barrel graph · medium / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 2.66s | 2.05s–3.42s | 0.42s | 0.52s | 19.44% | 20 | 40 |
+| barrel graph · medium / istanbul | baseline: 1.0.0-beta.1 | passed | 6 | 1.90s | 1.30s–2.77s | 0.43s | 0.55s | 28.16% | 20 | 40 |
+| barrel graph · medium / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 1.96s | 1.27s–2.40s | 0.16s | 0.39s | 20.00% | 20 | 40 |
+| barrel graph · large / none | baseline: 1.0.0-beta.1 | passed | 6 | 1.43s | 1.22s–2.23s | 0.11s | 0.37s | 24.52% | 20 | 40 |
+| barrel graph · large / none | candidate: 1.0.0-beta.2 | passed | 6 | 1.40s | 1.16s–1.73s | 0.08s | 0.19s | 13.16% | 20 | 40 |
+| barrel graph · large / v8 | baseline: 1.0.0-beta.1 | passed | 6 | 1.86s | 1.83s–2.13s | 0.03s | 0.12s | 6.27% | 20 | 40 |
+| barrel graph · large / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 2.06s | 1.92s–2.38s | 0.08s | 0.18s | 8.63% | 20 | 40 |
+| barrel graph · large / istanbul | baseline: 1.0.0-beta.1 | passed | 6 | 1.51s | 1.29s–1.59s | 0.06s | 0.11s | 7.37% | 20 | 40 |
+| barrel graph · large / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 1.61s | 1.29s–2.11s | 0.20s | 0.31s | 18.92% | 20 | 40 |
 
 ## Memory
 
@@ -95,41 +95,41 @@ Peak process-tree physical footprint in MiB (macOS `phys_footprint`, summed ever
 
 | Case | Column | Status | n | Median MiB | Min–max MiB | CV |
 | --- | --- | --- | --- | --- | --- | --- |
-| Node module graph / none | baseline: 0.12.6 | passed | 6 | 155.21 | 151.01–157.49 | 1.44% |
-| Node module graph / none | candidate: 1.0.0-beta.2 | passed | 6 | 152.68 | 147.99–156.24 | 1.93% |
-| Node module graph / v8 | baseline: 0.12.6 | passed | 6 | 213.54 | 194.91–228.22 | 6.37% |
-| Node module graph / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 210.95 | 206.15–229.70 | 4.08% |
-| Node module graph / istanbul | baseline: 0.12.6 | passed | 6 | 244.12 | 238.20–249.61 | 1.54% |
-| Node module graph / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 200.91 | 196.40–205.34 | 1.51% |
-| Node dependencies and service logic / none | baseline: 0.12.6 | passed | 6 | 166.08 | 159.23–169.47 | 2.27% |
-| Node dependencies and service logic / none | candidate: 1.0.0-beta.2 | passed | 6 | 157.85 | 153.37–164.97 | 2.79% |
-| Node dependencies and service logic / v8 | baseline: 0.12.6 | passed | 6 | 179.15 | 175.66–184.49 | 1.91% |
-| Node dependencies and service logic / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 176.13 | 170.95–181.80 | 2.61% |
-| Node dependencies and service logic / istanbul | baseline: 0.12.6 | passed | 6 | 194.64 | 187.34–202.46 | 2.85% |
-| Node dependencies and service logic / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 190.64 | 186.14–193.93 | 1.70% |
-| React + jsdom / none | baseline: 0.12.6 | passed | 6 | 596.85 | 577.24–617.21 | 2.25% |
-| React + jsdom / none | candidate: 1.0.0-beta.2 | passed | 6 | 412.24 | 406.55–422.09 | 1.49% |
-| React + jsdom / v8 | baseline: 0.12.6 | passed | 6 | 602.03 | 599.28–613.05 | 0.96% |
-| React + jsdom / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 421.31 | 413.23–459.25 | 4.06% |
-| React + jsdom / istanbul | baseline: 0.12.6 | passed | 6 | 618.40 | 587.43–652.54 | 3.67% |
-| React + jsdom / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 441.48 | 431.29–456.09 | 2.11% |
-| barrel graph · medium / none | baseline: 0.12.6 | passed | 6 | 137.97 | 135.16–140.49 | 1.31% |
-| barrel graph · medium / none | candidate: 1.0.0-beta.2 | passed | 6 | 131.10 | 130.63–133.42 | 0.93% |
-| barrel graph · medium / v8 | baseline: 0.12.6 | passed | 6 | 147.81 | 145.77–150.06 | 1.11% |
-| barrel graph · medium / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 148.18 | 144.46–152.12 | 2.08% |
-| barrel graph · medium / istanbul | baseline: 0.12.6 | passed | 6 | 169.80 | 166.60–171.62 | 1.18% |
-| barrel graph · medium / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 163.84 | 160.52–168.44 | 1.56% |
-| barrel graph · large / none | baseline: 0.12.6 | passed | 6 | 144.27 | 138.39–146.46 | 2.09% |
-| barrel graph · large / none | candidate: 1.0.0-beta.2 | passed | 6 | 143.32 | 141.67–146.02 | 1.06% |
-| barrel graph · large / v8 | baseline: 0.12.6 | passed | 6 | 156.74 | 153.30–162.93 | 2.09% |
-| barrel graph · large / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 160.40 | 153.83–165.49 | 2.47% |
-| barrel graph · large / istanbul | baseline: 0.12.6 | passed | 6 | 177.89 | 176.55–179.35 | 0.58% |
-| barrel graph · large / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 179.02 | 174.25–182.41 | 1.76% |
+| Node module graph / none | baseline: 1.0.0-beta.1 | passed | 6 | 153.61 | 151.19–156.07 | 1.20% |
+| Node module graph / none | candidate: 1.0.0-beta.2 | passed | 6 | 151.64 | 147.00–157.27 | 2.63% |
+| Node module graph / v8 | baseline: 1.0.0-beta.1 | passed | 6 | 222.65 | 217.51–224.81 | 1.43% |
+| Node module graph / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 205.54 | 203.04–228.19 | 4.60% |
+| Node module graph / istanbul | baseline: 1.0.0-beta.1 | passed | 6 | 224.04 | 217.36–226.92 | 1.48% |
+| Node module graph / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 198.73 | 194.24–203.45 | 1.73% |
+| Node dependencies and service logic / none | baseline: 1.0.0-beta.1 | passed | 6 | 164.97 | 155.01–169.25 | 3.31% |
+| Node dependencies and service logic / none | candidate: 1.0.0-beta.2 | passed | 6 | 158.70 | 150.56–165.36 | 3.17% |
+| Node dependencies and service logic / v8 | baseline: 1.0.0-beta.1 | passed | 6 | 175.03 | 167.62–181.35 | 2.90% |
+| Node dependencies and service logic / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 176.27 | 172.23–185.57 | 3.16% |
+| Node dependencies and service logic / istanbul | baseline: 1.0.0-beta.1 | passed | 6 | 196.95 | 191.46–202.50 | 2.32% |
+| Node dependencies and service logic / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 190.18 | 186.46–200.05 | 2.67% |
+| React + jsdom / none | baseline: 1.0.0-beta.1 | passed | 6 | 431.26 | 418.19–444.99 | 2.33% |
+| React + jsdom / none | candidate: 1.0.0-beta.2 | passed | 6 | 424.39 | 410.79–458.20 | 4.21% |
+| React + jsdom / v8 | baseline: 1.0.0-beta.1 | passed | 6 | 415.63 | 397.67–434.08 | 3.06% |
+| React + jsdom / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 421.46 | 409.34–432.50 | 2.11% |
+| React + jsdom / istanbul | baseline: 1.0.0-beta.1 | passed | 6 | 446.58 | 436.93–454.87 | 1.44% |
+| React + jsdom / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 454.87 | 434.98–463.40 | 2.26% |
+| barrel graph · medium / none | baseline: 1.0.0-beta.1 | passed | 6 | 137.08 | 129.27–138.69 | 2.58% |
+| barrel graph · medium / none | candidate: 1.0.0-beta.2 | passed | 6 | 133.09 | 129.66–134.31 | 1.31% |
+| barrel graph · medium / v8 | baseline: 1.0.0-beta.1 | passed | 6 | 147.91 | 144.80–149.82 | 1.36% |
+| barrel graph · medium / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 146.75 | 145.97–151.59 | 1.54% |
+| barrel graph · medium / istanbul | baseline: 1.0.0-beta.1 | passed | 6 | 170.26 | 167.11–171.19 | 0.87% |
+| barrel graph · medium / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 166.63 | 162.89–168.25 | 1.35% |
+| barrel graph · large / none | baseline: 1.0.0-beta.1 | passed | 6 | 143.83 | 140.84–146.77 | 1.60% |
+| barrel graph · large / none | candidate: 1.0.0-beta.2 | passed | 6 | 145.73 | 142.66–148.61 | 1.43% |
+| barrel graph · large / v8 | baseline: 1.0.0-beta.1 | passed | 6 | 153.83 | 152.38–157.44 | 1.40% |
+| barrel graph · large / v8 | candidate: 1.0.0-beta.2 | passed | 6 | 158.45 | 152.40–160.54 | 1.81% |
+| barrel graph · large / istanbul | baseline: 1.0.0-beta.1 | passed | 6 | 173.62 | 170.99–178.57 | 1.54% |
+| barrel graph · large / istanbul | candidate: 1.0.0-beta.2 | passed | 6 | 176.11 | 171.46–180.22 | 1.76% |
 
 ## Inputs and provenance
 
-- `reports/data/ci-version-coverage-merged-2026-12-08T03-48-18-660Z-baseline-coverage.json`: 2026-12-08T03:29:30.195Z; Node v26.13.0; Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64; lockfile SHA-256: 8722348e06dfa304a3ea169466ead2bed078c32636e30639ec0881a9381bd83f. Source: npm / 0.12.6; fingerprint: 7d901a930ef93f885c74f9d3e8ab22dbdaef06698b4f32a0611c98105e956bde.
-- `reports/data/ci-version-coverage-merged-2026-12-08T03-48-18-660Z-candidate-coverage.json`: 2026-12-08T03:29:30.641Z; Node v26.13.0; Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64; lockfile SHA-256: b4fac88db17f83ad070665cac7d3e54a428d5b795d43dba7dc0a674f06d85e2d. Source: npm / 1.0.0-beta.2; fingerprint: aa8e9947810160e9fc96912bf8ad0af7646f8bd591193a2baef7fc83bc642340.
+- `reports/data/ci-version-coverage-merged-2026-12-07T06-30-31-363Z-baseline-coverage.json`: 2026-12-07T06:16:20.594Z; Node v26.13.0; Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64; lockfile SHA-256: 762a8d5e2b8c644cc4db9ca94ce863d4988c575c7e9ec92f430c47a7ffd5261f. Source: npm / 1.0.0-beta.1; fingerprint: 6c8a5570844a831c12d348525d36e692ca85b2ac0922f6cddc08d8d8f5b528aa.
+- `reports/data/ci-version-coverage-merged-2026-12-07T06-30-31-363Z-candidate-coverage.json`: 2026-12-07T06:16:21.055Z; Node v26.13.0; Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64; lockfile SHA-256: b4fac88db17f83ad070665cac7d3e54a428d5b795d43dba7dc0a674f06d85e2d. Source: npm / 1.0.0-beta.2; fingerprint: aa8e9947810160e9fc96912bf8ad0af7646f8bd591193a2baef7fc83bc642340.
 
 Published inputs retain every sample, warmup, test count, timestamp and compatibility fingerprint. Full logs, commands and source snapshots are stored separately; meta.publication.sourceSha256 identifies the original result JSON.
 Versions are measured in paired case/round order, alternating the first side each round and fixture. No benchmark processes overlap. Workload dependencies, fixtures, configurations, harness and host compatibility are checked before calculating changes.
