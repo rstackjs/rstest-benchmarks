@@ -10,11 +10,11 @@ on:
       baseline:
         description: Baseline npm version or commit-addressed pkg.pr.new Rstest link
         type: string
-        default: '0.11.0'
+        default: '1.0.0-beta.2'
       candidate:
         description: Candidate npm versions or pkg.pr.new Rstest links, comma-separated
         type: string
-        default: '0.12.6'
+        default: '1.0.0-rc.0'
       cases:
         description: App names or full case IDs, comma-separated (empty runs all)
         type: string
@@ -83,8 +83,8 @@ jobs:
         env:
           BENCH_RUNS: ${{ inputs.runs || '6' }}
           BENCH_CASE: ${{ matrix.cases }}
-          BENCH_BASELINE: ${{ inputs.baseline || '0.11.0' }}
-          BENCH_CANDIDATE: ${{ inputs.candidate || '0.12.6' }}
+          BENCH_BASELINE: ${{ inputs.baseline || '1.0.0-beta.2' }}
+          BENCH_CANDIDATE: ${{ inputs.candidate || '1.0.0-rc.0' }}
         shell: bash
         run: |
           pnpm compare --baseline "$BENCH_BASELINE" --candidate "$BENCH_CANDIDATE" --suites coverage --cases "$BENCH_CASE" --runs "$BENCH_RUNS" --label ci-version-coverage

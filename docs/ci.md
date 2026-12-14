@@ -9,8 +9,8 @@ The comparisons have separate workflows, inputs and concurrency groups:
 | Workflow | Trigger | Default workload |
 | --- | --- | --- |
 | [Frameworks benchmark](../.github/workflows/benchmark-frameworks.yml) | Pushes to `main`, merge queue, or manual dispatch | Jest + SWC, Vitest, Vitest vmForks, Rstest and Rstest vmForks; all eight main cases and browser mode; 5 timed runs per runner/case/cache condition, cold and warm caches |
-| [Rstest version benchmark](../.github/workflows/benchmark-versions.yml) | Manual dispatch | Rstest 0.12.6 vs 1.0.0-beta.0; `main,scaling,pools` (main aligned with the frameworks workloads plus Vue/happy-dom); 1 warmup, 6 timed runs and process-tree memory per supported case |
-| [Rstest coverage benchmark](../.github/workflows/benchmark-version-coverage.yml) | Manual dispatch | Rstest 0.11.0 vs 0.12.6; coverage only, with none/V8/Istanbul controls and process-tree memory; 1 warmup and 6 timed runs per case |
+| [Rstest version benchmark](../.github/workflows/benchmark-versions.yml) | Manual dispatch | Rstest 1.0.0-beta.2 vs 1.0.0-rc.0; `main,scaling,pools` (main aligned with the frameworks workloads plus Vue/happy-dom); 1 warmup, 6 timed runs and process-tree memory per supported case |
+| [Rstest coverage benchmark](../.github/workflows/benchmark-version-coverage.yml) | Manual dispatch | Rstest 1.0.0-beta.2 vs 1.0.0-rc.0; coverage only, with none/V8/Istanbul controls and process-tree memory; 1 warmup and 6 timed runs per case |
 
 All three benchmark workflows are matrix workflows: a `Plan matrix` job turns the `suites`, `cases` and `exclude_cases` inputs into parallel units, every `Benchmark (<unit>)` job runs on its own `macos-15` runner, and a final `Merge results` job combines the per-unit results (see [Matrix jobs and merging](#matrix-jobs-and-merging)).
 
@@ -24,8 +24,8 @@ The push trigger skips changes limited to Markdown and published reports. All wo
 | `exclude_cases` | Comma-separated case IDs to skip | App names or full case IDs to skip |
 | `memory` | Always on | Version performance enables the peak process-tree footprint pass by default (`true`). Coverage always measures footprint. |
 | `rstest_version` | Exact npm version or commit-addressed pkg.pr.new core URL; empty uses the lockfile | — |
-| `baseline` | — | Exact npm version or commit-addressed pkg.pr.new Rstest link, default `0.11.0` |
-| `candidate` | — | Npm versions or pkg.pr.new Rstest links, comma-separated, default `0.12.6` |
+| `baseline` | — | Exact npm version or commit-addressed pkg.pr.new Rstest link, default `1.0.0-beta.2` |
+| `candidate` | — | Npm versions or pkg.pr.new Rstest links, comma-separated, default `1.0.0-rc.0` |
 
 Selection is applied before exclusion (in matrix workflows, by the planning job); exclusions win if both match. Whitespace around commas is ignored. Unknown IDs, duplicate entries and an empty final selection fail before benchmark preparation. Empty suites are skipped and progress totals reflect the remaining cases. Both versions and all selected frameworks use the same filtered workload.
 

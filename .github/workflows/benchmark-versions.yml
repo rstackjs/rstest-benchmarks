@@ -10,11 +10,11 @@ on:
       baseline:
         description: Baseline npm version or commit-addressed pkg.pr.new Rstest link
         type: string
-        default: '0.12.6'
+        default: '1.0.0-beta.2'
       candidate:
         description: Candidate npm versions or pkg.pr.new Rstest links, comma-separated
         type: string
-        default: '1.0.0-beta.0'
+        default: '1.0.0-rc.0'
       memory:
         description: Measure peak process-tree footprint in a separate pass
         type: boolean
@@ -94,8 +94,8 @@ jobs:
           BENCH_SUITE: ${{ matrix.suite }}
           BENCH_CASE: ${{ matrix.cases }}
           BENCH_RUNS: ${{ inputs.runs || '6' }}
-          BENCH_BASELINE: ${{ inputs.baseline || '0.12.6' }}
-          BENCH_CANDIDATE: ${{ inputs.candidate || '1.0.0-beta.0' }}
+          BENCH_BASELINE: ${{ inputs.baseline || '1.0.0-beta.2' }}
+          BENCH_CANDIDATE: ${{ inputs.candidate || '1.0.0-rc.0' }}
         shell: bash
         run: |
           args=()

@@ -7,6 +7,6 @@
     "test": "rstest run"
   },
   "devDependencies": {
-    "@rstest/core": "0.12.6"
+    "@rstest/core": "1.0.0-rc.0"
   }
 }

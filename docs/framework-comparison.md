@@ -4,13 +4,13 @@ The six main workloads, coverage and browser suites are implemented in `framewor
 
 ## Versions
 
-Resolved from the npm `latest` tags on 2026-11-04:
+Resolved from the npm `latest` tags on 2026-11-04 (with Rstest updated to `1.0.0-rc.0`):
 
 | Framework | Version | TypeScript / JSX transform |
 | --- | --- | --- |
 | Jest | 30.5.2 | `@swc/jest` 0.2.39 |
 | Vitest | 5.1.0 | Built-in default pipeline |
-| Rstest | 0.12.6 | Built-in default pipeline |
+| Rstest | 1.0.0-rc.0 | Built-in default pipeline |
 
 Use published packages and pin exact versions before measuring. Record the resolved transformer, Vite/Rsbuild/Rspack, coverage provider, and workload dependencies in each result. Resolve `latest` once per comparison, never between rounds. This compares usable framework stacks, including their transformation and module execution strategies.
 
