@@ -1,8 +1,8 @@
-# main: 1.0.0-beta.1 vs 1.0.0-beta.2
+# main: 1.0.0-beta.2 vs 1.0.0-rc.0
 
-Source: [GitHub Actions](https://github.com/rstackjs/rstest-benchmarks/actions/runs/48008972824), commit `49b8fb63eff9a03e78ab8661aa7115f3a9a285ab`, attempt 1.
+Source: [GitHub Actions](https://github.com/rstackjs/rstest-benchmarks/actions/runs/49231380478), commit `f1708e2ebd1952b2818b463befe34a7a69fe8bac`, attempt 1.
 
-Sources: baseline: **1.0.0-beta.1** (npm); candidate: **1.0.0-beta.2** (npm). Measured 2026-12-08 (UTC); Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64, Node v26.13.0.
+Sources: baseline: **1.0.0-beta.2** (npm); candidate: **1.0.0-rc.0** (npm). Measured 2026-12-14 (UTC); Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64, Node v26.13.0.
 
 1 warmup(s) and **6 timed runs per supported case**; medians are reported. 13 selected cases. Every candidate percentage is relative to the baseline; negative means less elapsed time.
 
@@ -14,39 +14,39 @@ Generated from raw samples. Change = (candidate / baseline − 1) × 100%; negat
 
 ### Elapsed time (s)
 
-| Case | baseline: 1.0.0-beta.1 | candidate: 1.0.0-beta.2 |
+| Case | baseline: 1.0.0-beta.2 | candidate: 1.0.0-rc.0 |
 | --- | --- | --- |
-| Node · 2 files | 0.42s | **🏆 0.40s** (-3.66%) |
-| React · 2 files | **🏆 1.83s** | 2.11s (+15.27%) |
-| Node startup and utilities | 0.59s | **🏆 0.58s** (-2.66%) |
-| Many files | **🏆 20.69s** | 20.91s (+1.02%) |
-| Module graph | **🏆 2.74s** | 2.83s (+3.59%) |
-| Node dependencies and service logic | 1.88s | **🏆 1.83s** (-2.71%) |
-| React + jsdom | **🏆 10.53s** | 11.34s (+7.69%) |
-| React + happy-dom | 5.32s | **🏆 5.24s** (-1.48%) |
-| React + browser mode | **🏆 5.05s** | 5.88s (+16.56%) |
-| Vue + jsdom | **🏆 8.06s** | 8.37s (+3.85%) |
-| Vue + happy-dom | **🏆 3.62s** | 3.93s (+8.57%) |
-| Vue + browser mode | 4.94s | **🏆 4.89s** (-0.95%) |
-| barrel graph · large | 1.29s | **🏆 1.28s** (-0.85%) |
+| Node · 2 files | **🏆 0.41s** | 0.41s (+0.16%) |
+| React · 2 files | 1.30s | **🏆 1.29s** (-0.84%) |
+| Node startup and utilities | **🏆 0.60s** | 0.61s (+1.51%) |
+| Many files | **🏆 17.76s** | 18.30s (+3.07%) |
+| Module graph | **🏆 3.61s** | 3.86s (+6.84%) |
+| Node dependencies and service logic | 1.64s | **🏆 1.51s** (-7.55%) |
+| React + jsdom | **🏆 6.75s** | 6.94s (+2.82%) |
+| React + happy-dom | 3.39s | **🏆 3.33s** (-1.71%) |
+| React + browser mode | **🏆 3.61s** | 3.94s (+9.26%) |
+| Vue + jsdom | 7.67s | **🏆 7.09s** (-7.60%) |
+| Vue + happy-dom | **🏆 3.15s** | 3.20s (+1.51%) |
+| Vue + browser mode | **🏆 3.48s** | 4.05s (+16.28%) |
+| barrel graph · large | 1.14s | **🏆 1.14s** (-0.36%) |
 
 ### Memory comparison (MiB, peak process-tree footprint)
 
-| Case | baseline: 1.0.0-beta.1 | candidate: 1.0.0-beta.2 |
+| Case | baseline: 1.0.0-beta.2 | candidate: 1.0.0-rc.0 |
 | --- | --- | --- |
-| Node · 2 files | **🏆 114.25** | 118.55 (+3.77%) |
-| React · 2 files | 414.22 | **🏆 401.34** (-3.11%) |
-| Node startup and utilities | **🏆 117.01** | 125.56 (+7.31%) |
-| Many files | 208.10 | **🏆 208.08** (-0.01%) |
-| Module graph | 261.40 | **🏆 259.32** (-0.80%) |
-| Node dependencies and service logic | **🏆 159.31** | 159.96 (+0.41%) |
-| React + jsdom | 426.80 | **🏆 421.40** (-1.26%) |
-| React + happy-dom | 304.92 | **🏆 283.15** (-7.14%) |
-| React + browser mode | **🏆 408.38** | 414.73 (+1.56%) |
-| Vue + jsdom | **🏆 410.25** | 422.92 (+3.09%) |
-| Vue + happy-dom | **🏆 271.47** | 285.63 (+5.22%) |
-| Vue + browser mode | **🏆 388.17** | 390.70 (+0.65%) |
-| barrel graph · large | 143.34 | **🏆 139.92** (-2.38%) |
+| Node · 2 files | 118.84 | **🏆 118.59** (-0.20%) |
+| React · 2 files | **🏆 404.82** | 407.04 (+0.55%) |
+| Node startup and utilities | **🏆 126.06** | 127.52 (+1.15%) |
+| Many files | **🏆 210.32** | 211.71 (+0.66%) |
+| Module graph | 255.92 | **🏆 254.87** (-0.41%) |
+| Node dependencies and service logic | **🏆 155.83** | 159.51 (+2.36%) |
+| React + jsdom | 421.48 | **🏆 419.83** (-0.39%) |
+| React + happy-dom | **🏆 294.06** | 299.36 (+1.80%) |
+| React + browser mode | **🏆 405.03** | 408.94 (+0.97%) |
+| Vue + jsdom | **🏆 415.01** | 415.36 (+0.09%) |
+| Vue + happy-dom | 290.16 | **🏆 283.77** (-2.20%) |
+| Vue + browser mode | 389.21 | **🏆 388.02** (-0.31%) |
+| barrel graph · large | **🏆 142.23** | 145.53 (+2.32%) |
 
 ## Variability
 
@@ -54,32 +54,32 @@ MAD is unscaled. CV uses sample standard deviation (n − 1). Evaluate CV togeth
 
 | Case | Column | Status | n | Median | Min–max | MAD | SD | CV | Files | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Node · 2 files | baseline: 1.0.0-beta.1 | passed | 6 | 0.42s | 0.39s–0.50s | 0.02s | 0.04s | 9.06% | 2 | 2 |
-| Node · 2 files | candidate: 1.0.0-beta.2 | passed | 6 | 0.40s | 0.37s–0.52s | 0.03s | 0.07s | 15.42% | 2 | 2 |
-| React · 2 files | baseline: 1.0.0-beta.1 | passed | 6 | 1.83s | 1.58s–2.30s | 0.17s | 0.26s | 13.71% | 2 | 2 |
-| React · 2 files | candidate: 1.0.0-beta.2 | passed | 6 | 2.11s | 1.70s–2.30s | 0.15s | 0.23s | 11.49% | 2 | 2 |
-| Node startup and utilities | baseline: 1.0.0-beta.1 | passed | 6 | 0.59s | 0.52s–0.66s | 0.02s | 0.05s | 7.87% | 5 | 18 |
-| Node startup and utilities | candidate: 1.0.0-beta.2 | passed | 6 | 0.58s | 0.54s–0.70s | 0.03s | 0.06s | 9.79% | 5 | 18 |
-| Many files | baseline: 1.0.0-beta.1 | passed | 6 | 20.69s | 17.76s–24.13s | 1.28s | 2.18s | 10.51% | 400 | 800 |
-| Many files | candidate: 1.0.0-beta.2 | passed | 6 | 20.91s | 17.34s–25.21s | 3.36s | 3.33s | 15.83% | 400 | 800 |
-| Module graph | baseline: 1.0.0-beta.1 | passed | 6 | 2.74s | 2.52s–2.88s | 0.12s | 0.14s | 5.19% | 40 | 80 |
-| Module graph | candidate: 1.0.0-beta.2 | passed | 6 | 2.83s | 2.68s–3.00s | 0.12s | 0.14s | 4.90% | 40 | 80 |
-| Node dependencies and service logic | baseline: 1.0.0-beta.1 | passed | 6 | 1.88s | 1.70s–2.09s | 0.07s | 0.14s | 7.26% | 16 | 45 |
-| Node dependencies and service logic | candidate: 1.0.0-beta.2 | passed | 6 | 1.83s | 1.69s–1.95s | 0.10s | 0.11s | 5.84% | 16 | 45 |
-| React + jsdom | baseline: 1.0.0-beta.1 | passed | 6 | 10.53s | 8.87s–12.14s | 0.44s | 1.09s | 10.38% | 30 | 54 |
-| React + jsdom | candidate: 1.0.0-beta.2 | passed | 6 | 11.34s | 8.71s–11.53s | 0.17s | 1.13s | 10.45% | 30 | 54 |
-| React + happy-dom | baseline: 1.0.0-beta.1 | passed | 6 | 5.32s | 4.04s–5.45s | 0.13s | 0.60s | 12.02% | 30 | 54 |
-| React + happy-dom | candidate: 1.0.0-beta.2 | passed | 6 | 5.24s | 4.23s–6.13s | 0.49s | 0.72s | 13.84% | 30 | 54 |
-| React + browser mode | baseline: 1.0.0-beta.1 | passed | 6 | 5.05s | 3.84s–7.36s | 0.98s | 1.30s | 24.67% | 30 | 54 |
-| React + browser mode | candidate: 1.0.0-beta.2 | passed | 6 | 5.88s | 4.36s–7.49s | 0.77s | 1.16s | 19.90% | 30 | 54 |
-| Vue + jsdom | baseline: 1.0.0-beta.1 | passed | 6 | 8.06s | 6.47s–10.28s | 0.94s | 1.38s | 16.46% | 20 | 20 |
-| Vue + jsdom | candidate: 1.0.0-beta.2 | passed | 6 | 8.37s | 7.55s–8.98s | 0.53s | 0.58s | 6.90% | 20 | 20 |
-| Vue + happy-dom | baseline: 1.0.0-beta.1 | passed | 6 | 3.62s | 3.35s–4.78s | 0.22s | 0.59s | 15.21% | 20 | 20 |
-| Vue + happy-dom | candidate: 1.0.0-beta.2 | passed | 6 | 3.93s | 3.52s–5.09s | 0.19s | 0.55s | 13.68% | 20 | 20 |
-| Vue + browser mode | baseline: 1.0.0-beta.1 | passed | 6 | 4.94s | 4.36s–5.16s | 0.15s | 0.30s | 6.07% | 20 | 20 |
-| Vue + browser mode | candidate: 1.0.0-beta.2 | passed | 6 | 4.89s | 4.46s–5.66s | 0.28s | 0.45s | 9.09% | 20 | 20 |
-| barrel graph · large | baseline: 1.0.0-beta.1 | passed | 6 | 1.29s | 1.20s–1.40s | 0.08s | 0.08s | 6.32% | 20 | 40 |
-| barrel graph · large | candidate: 1.0.0-beta.2 | passed | 6 | 1.28s | 1.20s–1.33s | 0.02s | 0.05s | 3.68% | 20 | 40 |
+| Node · 2 files | baseline: 1.0.0-beta.2 | passed | 6 | 0.41s | 0.38s–0.54s | 0.03s | 0.06s | 13.79% | 2 | 2 |
+| Node · 2 files | candidate: 1.0.0-rc.0 | passed | 6 | 0.41s | 0.35s–0.56s | 0.04s | 0.08s | 17.82% | 2 | 2 |
+| React · 2 files | baseline: 1.0.0-beta.2 | passed | 6 | 1.30s | 1.25s–1.64s | 0.05s | 0.16s | 11.56% | 2 | 2 |
+| React · 2 files | candidate: 1.0.0-rc.0 | passed | 6 | 1.29s | 1.23s–1.47s | 0.05s | 0.09s | 7.12% | 2 | 2 |
+| Node startup and utilities | baseline: 1.0.0-beta.2 | passed | 6 | 0.60s | 0.57s–0.79s | 0.01s | 0.08s | 13.03% | 5 | 18 |
+| Node startup and utilities | candidate: 1.0.0-rc.0 | passed | 6 | 0.61s | 0.54s–0.68s | 0.05s | 0.06s | 9.32% | 5 | 18 |
+| Many files | baseline: 1.0.0-beta.2 | passed | 6 | 17.76s | 16.57s–19.56s | 0.59s | 1.03s | 5.74% | 400 | 800 |
+| Many files | candidate: 1.0.0-rc.0 | passed | 6 | 18.30s | 17.87s–18.72s | 0.35s | 0.35s | 1.92% | 400 | 800 |
+| Module graph | baseline: 1.0.0-beta.2 | passed | 6 | 3.61s | 3.29s–3.82s | 0.02s | 0.17s | 4.74% | 40 | 80 |
+| Module graph | candidate: 1.0.0-rc.0 | passed | 6 | 3.86s | 2.95s–4.56s | 0.65s | 0.72s | 18.86% | 40 | 80 |
+| Node dependencies and service logic | baseline: 1.0.0-beta.2 | passed | 6 | 1.64s | 1.37s–1.98s | 0.07s | 0.20s | 12.12% | 16 | 45 |
+| Node dependencies and service logic | candidate: 1.0.0-rc.0 | passed | 6 | 1.51s | 1.31s–2.77s | 0.09s | 0.53s | 31.43% | 16 | 45 |
+| React + jsdom | baseline: 1.0.0-beta.2 | passed | 6 | 6.75s | 6.57s–7.28s | 0.13s | 0.26s | 3.83% | 30 | 54 |
+| React + jsdom | candidate: 1.0.0-rc.0 | passed | 6 | 6.94s | 6.51s–7.43s | 0.40s | 0.40s | 5.77% | 30 | 54 |
+| React + happy-dom | baseline: 1.0.0-beta.2 | passed | 6 | 3.39s | 3.24s–3.55s | 0.09s | 0.12s | 3.55% | 30 | 54 |
+| React + happy-dom | candidate: 1.0.0-rc.0 | passed | 6 | 3.33s | 3.20s–3.46s | 0.02s | 0.08s | 2.50% | 30 | 54 |
+| React + browser mode | baseline: 1.0.0-beta.2 | passed | 6 | 3.61s | 3.55s–4.41s | 0.05s | 0.34s | 9.06% | 30 | 54 |
+| React + browser mode | candidate: 1.0.0-rc.0 | passed | 6 | 3.94s | 3.54s–4.33s | 0.14s | 0.27s | 6.81% | 30 | 54 |
+| Vue + jsdom | baseline: 1.0.0-beta.2 | passed | 6 | 7.67s | 6.97s–9.62s | 0.67s | 1.05s | 13.24% | 20 | 20 |
+| Vue + jsdom | candidate: 1.0.0-rc.0 | passed | 6 | 7.09s | 6.15s–8.66s | 0.79s | 1.00s | 13.72% | 20 | 20 |
+| Vue + happy-dom | baseline: 1.0.0-beta.2 | passed | 6 | 3.15s | 2.86s–3.74s | 0.23s | 0.34s | 10.66% | 20 | 20 |
+| Vue + happy-dom | candidate: 1.0.0-rc.0 | passed | 6 | 3.20s | 2.62s–4.02s | 0.30s | 0.55s | 16.29% | 20 | 20 |
+| Vue + browser mode | baseline: 1.0.0-beta.2 | passed | 6 | 3.48s | 2.50s–5.56s | 0.44s | 1.04s | 28.06% | 20 | 20 |
+| Vue + browser mode | candidate: 1.0.0-rc.0 | passed | 6 | 4.05s | 3.33s–5.26s | 0.26s | 0.66s | 16.14% | 20 | 20 |
+| barrel graph · large | baseline: 1.0.0-beta.2 | passed | 6 | 1.14s | 0.99s–1.34s | 0.05s | 0.12s | 10.44% | 20 | 40 |
+| barrel graph · large | candidate: 1.0.0-rc.0 | passed | 6 | 1.14s | 0.99s–1.33s | 0.03s | 0.11s | 9.59% | 20 | 40 |
 
 ## Memory
 
@@ -87,37 +87,37 @@ Peak process-tree physical footprint in MiB (macOS `phys_footprint`, summed ever
 
 | Case | Column | Status | n | Median MiB | Min–max MiB | CV |
 | --- | --- | --- | --- | --- | --- | --- |
-| Node · 2 files | baseline: 1.0.0-beta.1 | passed | 6 | 114.25 | 109.54–122.73 | 4.38% |
-| Node · 2 files | candidate: 1.0.0-beta.2 | passed | 6 | 118.55 | 109.82–123.12 | 3.81% |
-| React · 2 files | baseline: 1.0.0-beta.1 | passed | 6 | 414.22 | 387.37–418.78 | 2.83% |
-| React · 2 files | candidate: 1.0.0-beta.2 | passed | 6 | 401.34 | 385.85–412.95 | 2.69% |
-| Node startup and utilities | baseline: 1.0.0-beta.1 | passed | 6 | 117.01 | 113.83–123.89 | 3.58% |
-| Node startup and utilities | candidate: 1.0.0-beta.2 | passed | 6 | 125.56 | 119.83–127.44 | 2.12% |
-| Many files | baseline: 1.0.0-beta.1 | passed | 6 | 208.10 | 202.30–218.12 | 2.47% |
-| Many files | candidate: 1.0.0-beta.2 | passed | 6 | 208.08 | 203.30–216.93 | 2.23% |
-| Module graph | baseline: 1.0.0-beta.1 | passed | 6 | 261.40 | 250.87–275.64 | 3.67% |
-| Module graph | candidate: 1.0.0-beta.2 | passed | 6 | 259.32 | 249.51–272.72 | 3.13% |
-| Node dependencies and service logic | baseline: 1.0.0-beta.1 | passed | 6 | 159.31 | 153.32–164.78 | 2.64% |
-| Node dependencies and service logic | candidate: 1.0.0-beta.2 | passed | 6 | 159.96 | 152.76–169.73 | 4.04% |
-| React + jsdom | baseline: 1.0.0-beta.1 | passed | 6 | 426.80 | 418.05–435.87 | 1.84% |
-| React + jsdom | candidate: 1.0.0-beta.2 | passed | 6 | 421.40 | 395.83–450.03 | 4.50% |
-| React + happy-dom | baseline: 1.0.0-beta.1 | passed | 6 | 304.92 | 287.40–311.99 | 3.53% |
-| React + happy-dom | candidate: 1.0.0-beta.2 | passed | 6 | 283.15 | 268.08–317.57 | 5.93% |
-| React + browser mode | baseline: 1.0.0-beta.1 | passed | 6 | 408.38 | 404.62–418.07 | 1.15% |
-| React + browser mode | candidate: 1.0.0-beta.2 | passed | 6 | 414.73 | 410.26–422.04 | 1.24% |
-| Vue + jsdom | baseline: 1.0.0-beta.1 | passed | 6 | 410.25 | 386.15–418.28 | 2.99% |
-| Vue + jsdom | candidate: 1.0.0-beta.2 | passed | 6 | 422.92 | 413.28–426.68 | 1.29% |
-| Vue + happy-dom | baseline: 1.0.0-beta.1 | passed | 6 | 271.47 | 254.09–289.39 | 4.39% |
-| Vue + happy-dom | candidate: 1.0.0-beta.2 | passed | 6 | 285.63 | 279.84–299.86 | 3.02% |
-| Vue + browser mode | baseline: 1.0.0-beta.1 | passed | 6 | 388.17 | 385.09–394.64 | 0.87% |
-| Vue + browser mode | candidate: 1.0.0-beta.2 | passed | 6 | 390.70 | 376.65–395.17 | 1.64% |
-| barrel graph · large | baseline: 1.0.0-beta.1 | passed | 6 | 143.34 | 140.33–146.55 | 1.61% |
-| barrel graph · large | candidate: 1.0.0-beta.2 | passed | 6 | 139.92 | 132.42–148.41 | 3.79% |
+| Node · 2 files | baseline: 1.0.0-beta.2 | passed | 6 | 118.84 | 99.71–122.58 | 7.28% |
+| Node · 2 files | candidate: 1.0.0-rc.0 | passed | 6 | 118.59 | 95.77–127.94 | 10.08% |
+| React · 2 files | baseline: 1.0.0-beta.2 | passed | 6 | 404.82 | 398.51–418.17 | 1.87% |
+| React · 2 files | candidate: 1.0.0-rc.0 | passed | 6 | 407.04 | 393.86–411.37 | 1.57% |
+| Node startup and utilities | baseline: 1.0.0-beta.2 | passed | 6 | 126.06 | 118.72–132.27 | 3.69% |
+| Node startup and utilities | candidate: 1.0.0-rc.0 | passed | 6 | 127.52 | 126.16–130.22 | 1.10% |
+| Many files | baseline: 1.0.0-beta.2 | passed | 6 | 210.32 | 208.17–216.99 | 1.45% |
+| Many files | candidate: 1.0.0-rc.0 | passed | 6 | 211.71 | 206.63–212.97 | 1.05% |
+| Module graph | baseline: 1.0.0-beta.2 | passed | 6 | 255.92 | 249.60–269.06 | 2.75% |
+| Module graph | candidate: 1.0.0-rc.0 | passed | 6 | 254.87 | 243.07–259.22 | 2.58% |
+| Node dependencies and service logic | baseline: 1.0.0-beta.2 | passed | 6 | 155.83 | 150.69–160.26 | 2.74% |
+| Node dependencies and service logic | candidate: 1.0.0-rc.0 | passed | 6 | 159.51 | 152.71–165.93 | 3.54% |
+| React + jsdom | baseline: 1.0.0-beta.2 | passed | 6 | 421.48 | 418.98–426.53 | 0.69% |
+| React + jsdom | candidate: 1.0.0-rc.0 | passed | 6 | 419.83 | 403.60–438.85 | 2.75% |
+| React + happy-dom | baseline: 1.0.0-beta.2 | passed | 6 | 294.06 | 267.27–325.59 | 6.51% |
+| React + happy-dom | candidate: 1.0.0-rc.0 | passed | 6 | 299.36 | 284.46–314.82 | 4.26% |
+| React + browser mode | baseline: 1.0.0-beta.2 | passed | 6 | 405.03 | 400.46–416.40 | 1.68% |
+| React + browser mode | candidate: 1.0.0-rc.0 | passed | 6 | 408.94 | 402.12–418.38 | 1.47% |
+| Vue + jsdom | baseline: 1.0.0-beta.2 | passed | 6 | 415.01 | 411.28–435.01 | 2.10% |
+| Vue + jsdom | candidate: 1.0.0-rc.0 | passed | 6 | 415.36 | 407.57–427.11 | 1.84% |
+| Vue + happy-dom | baseline: 1.0.0-beta.2 | passed | 6 | 290.16 | 280.95–297.21 | 2.24% |
+| Vue + happy-dom | candidate: 1.0.0-rc.0 | passed | 6 | 283.77 | 273.95–285.70 | 1.51% |
+| Vue + browser mode | baseline: 1.0.0-beta.2 | passed | 6 | 389.21 | 384.01–397.01 | 1.26% |
+| Vue + browser mode | candidate: 1.0.0-rc.0 | passed | 6 | 388.02 | 384.50–390.06 | 0.49% |
+| barrel graph · large | baseline: 1.0.0-beta.2 | passed | 6 | 142.23 | 138.95–143.64 | 1.19% |
+| barrel graph · large | candidate: 1.0.0-rc.0 | passed | 6 | 145.53 | 139.20–148.32 | 2.49% |
 
 ## Inputs and provenance
 
-- `reports/data/ci-versions-merged-2026-12-08T07-36-36-651Z-baseline-main.json`: 2026-12-08T07:16:25.883Z; Node v26.13.0; Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64; lockfile SHA-256: 762a8d5e2b8c644cc4db9ca94ce863d4988c575c7e9ec92f430c47a7ffd5261f. Source: npm / 1.0.0-beta.1; fingerprint: 6c8a5570844a831c12d348525d36e692ca85b2ac0922f6cddc08d8d8f5b528aa.
-- `reports/data/ci-versions-merged-2026-12-08T07-36-36-651Z-candidate-main.json`: 2026-12-08T07:16:26.575Z; Node v26.13.0; Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64; lockfile SHA-256: b4fac88db17f83ad070665cac7d3e54a428d5b795d43dba7dc0a674f06d85e2d. Source: npm / 1.0.0-beta.2; fingerprint: aa8e9947810160e9fc96912bf8ad0af7646f8bd591193a2baef7fc83bc642340.
+- `reports/data/ci-versions-merged-2026-12-14T07-39-26-073Z-baseline-main.json`: 2026-12-14T07:10:47.100Z; Node v26.13.0; Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64; lockfile SHA-256: 088d4d2fadb0d86c7a45b962a869f89359e6412664c119791d721fd239523ea3. Source: npm / 1.0.0-beta.2; fingerprint: aa8e9947810160e9fc96912bf8ad0af7646f8bd591193a2baef7fc83bc642340.
+- `reports/data/ci-versions-merged-2026-12-14T07-39-26-073Z-candidate-main.json`: 2026-12-14T07:10:47.473Z; Node v26.13.0; Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64; lockfile SHA-256: 38f0cf00a8fde30839b8a3eb480f5c80cabafb40c71c0a2c6f1f273485373953. Source: npm / 1.0.0-rc.0; fingerprint: bdf91707af9dd9e6197966933abd310a11364697013dd079fec8b762574d0e95.
 
 Published inputs retain every sample, warmup, test count, timestamp and compatibility fingerprint. Full logs, commands and source snapshots are stored separately; meta.publication.sourceSha256 identifies the original result JSON.
 Versions are measured in paired case/round order, alternating the first side each round and fixture. No benchmark processes overlap. Workload dependencies, fixtures, configurations, harness and host compatibility are checked before calculating changes.

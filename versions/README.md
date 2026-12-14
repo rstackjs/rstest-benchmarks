@@ -8,9 +8,9 @@ For Jest / Vitest / Rstest comparisons, see the [main README](../README.md).
 
 <!-- benchmark:versions:start -->
 
-Source: [GitHub Actions](https://github.com/rstackjs/rstest-benchmarks/actions/runs/48008972824), commit `49b8fb63eff9a03e78ab8661aa7115f3a9a285ab`, attempt 1.
+Source: [GitHub Actions](https://github.com/rstackjs/rstest-benchmarks/actions/runs/49231380478), commit `f1708e2ebd1952b2818b463befe34a7a69fe8bac`, attempt 1.
 
-Sources: baseline: **1.0.0-beta.1** (npm); candidate: **1.0.0-beta.2** (npm). Measured 2026-12-08 (UTC); Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64, Node v26.13.0.
+Sources: baseline: **1.0.0-beta.2** (npm); candidate: **1.0.0-rc.0** (npm). Measured 2026-12-14 (UTC); Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64, Node v26.13.0.
 
 1 warmup(s) and **6 timed runs per supported case**; medians are reported. 13 selected cases. Every candidate percentage is relative to the baseline; negative means less elapsed time.
 
@@ -28,21 +28,21 @@ Bold marks the lowest comparable median. Candidate Δ shows the change from base
 <details>
 <summary>Table data and comparison notes</summary>
 
-| Case | baseline: 1.0.0-beta.1 | candidate: 1.0.0-beta.2 | Δ |
+| Case | baseline: 1.0.0-beta.2 | candidate: 1.0.0-rc.0 | Δ |
 | --- | --- | --- | --- |
-| Node · 2 files | 0.42s | 0.40s | -3.66% |
-| React · 2 files | 1.83s | 2.11s | +15.27% |
-| Node startup and utilities | 0.59s | 0.58s | -2.66% |
-| Many files | 20.69s | 20.91s | +1.02% |
-| Module graph | 2.74s | 2.83s | +3.59% |
-| Node dependencies and service logic | 1.88s | 1.83s | -2.71% |
-| React + jsdom | 10.53s | 11.34s | +7.69% |
-| React + happy-dom | 5.32s | 5.24s | -1.48% |
-| React + browser mode | 5.05s | 5.88s | +16.56% |
-| Vue + jsdom | 8.06s | 8.37s | +3.85% |
-| Vue + happy-dom | 3.62s | 3.93s | +8.57% |
-| Vue + browser mode | 4.94s | 4.89s | -0.95% |
-| barrel graph · large | 1.29s | 1.28s | -0.85% |
+| Node · 2 files | 0.41s | 0.41s | +0.16% |
+| React · 2 files | 1.30s | 1.29s | -0.84% |
+| Node startup and utilities | 0.60s | 0.61s | +1.51% |
+| Many files | 17.76s | 18.30s | +3.07% |
+| Module graph | 3.61s | 3.86s | +6.84% |
+| Node dependencies and service logic | 1.64s | 1.51s | -7.55% |
+| React + jsdom | 6.75s | 6.94s | +2.82% |
+| React + happy-dom | 3.39s | 3.33s | -1.71% |
+| React + browser mode | 3.61s | 3.94s | +9.26% |
+| Vue + jsdom | 7.67s | 7.09s | -7.60% |
+| Vue + happy-dom | 3.15s | 3.20s | +1.51% |
+| Vue + browser mode | 3.48s | 4.05s | +16.28% |
+| barrel graph · large | 1.14s | 1.14s | -0.36% |
 
 </details>
 
@@ -56,21 +56,21 @@ Bold marks the lowest comparable median. Candidate Δ shows the change from base
 <details>
 <summary>Table data and comparison notes</summary>
 
-| Case | baseline: 1.0.0-beta.1 | candidate: 1.0.0-beta.2 | Δ |
+| Case | baseline: 1.0.0-beta.2 | candidate: 1.0.0-rc.0 | Δ |
 | --- | --- | --- | --- |
-| Node · 2 files | 114.25 | 118.55 | +3.77% |
-| React · 2 files | 414.22 | 401.34 | -3.11% |
-| Node startup and utilities | 117.01 | 125.56 | +7.31% |
-| Many files | 208.10 | 208.08 | -0.01% |
-| Module graph | 261.40 | 259.32 | -0.80% |
-| Node dependencies and service logic | 159.31 | 159.96 | +0.41% |
-| React + jsdom | 426.80 | 421.40 | -1.26% |
-| React + happy-dom | 304.92 | 283.15 | -7.14% |
-| React + browser mode | 408.38 | 414.73 | +1.56% |
-| Vue + jsdom | 410.25 | 422.92 | +3.09% |
-| Vue + happy-dom | 271.47 | 285.63 | +5.22% |
-| Vue + browser mode | 388.17 | 390.70 | +0.65% |
-| barrel graph · large | 143.34 | 139.92 | -2.38% |
+| Node · 2 files | 118.84 | 118.59 | -0.20% |
+| React · 2 files | 404.82 | 407.04 | +0.55% |
+| Node startup and utilities | 126.06 | 127.52 | +1.15% |
+| Many files | 210.32 | 211.71 | +0.66% |
+| Module graph | 255.92 | 254.87 | -0.41% |
+| Node dependencies and service logic | 155.83 | 159.51 | +2.36% |
+| React + jsdom | 421.48 | 419.83 | -0.39% |
+| React + happy-dom | 294.06 | 299.36 | +1.80% |
+| React + browser mode | 405.03 | 408.94 | +0.97% |
+| Vue + jsdom | 415.01 | 415.36 | +0.09% |
+| Vue + happy-dom | 290.16 | 283.77 | -2.20% |
+| Vue + browser mode | 389.21 | 388.02 | -0.31% |
+| barrel graph · large | 142.23 | 145.53 | +2.32% |
 
 </details>
 

@@ -1,6 +1,8 @@
-# barrel: 0.11.0 vs 0.12.6
+# barrel: 1.0.0-beta.2 vs 1.0.0-rc.0
 
-Sources: baseline: **0.11.0** (npm); candidate: **0.12.6** (npm). Measured 2026-11-06 (UTC); Apple M4 Max × 14, darwin arm64, Node v24.11.1.
+Source: [GitHub Actions](https://github.com/rstackjs/rstest-benchmarks/actions/runs/49231380478), commit `f1708e2ebd1952b2818b463befe34a7a69fe8bac`, attempt 1.
+
+Sources: baseline: **1.0.0-beta.2** (npm); candidate: **1.0.0-rc.0** (npm). Measured 2026-12-14 (UTC); Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64, Node v26.13.0.
 
 1 warmup(s) and **6 timed runs per supported case**; medians are reported. 6 selected cases. Every candidate percentage is relative to the baseline; negative means less elapsed time.
 
@@ -12,14 +14,25 @@ Generated from raw samples. Change = (candidate / baseline − 1) × 100%; negat
 
 ### Elapsed time (s)
 
-| Case | baseline: 0.11.0 | candidate: 0.12.6 |
+| Case | baseline: 1.0.0-beta.2 | candidate: 1.0.0-rc.0 |
 | --- | --- | --- |
-| barrel graph · small / default | **🏆 0.43s** | 0.45s (+4.75%) |
-| barrel graph · small / lazy-barrel disabled | **🏆 0.44s** | 0.47s (+6.35%) |
-| barrel graph · medium / default | **🏆 0.45s** | 0.48s (+5.84%) |
-| barrel graph · medium / lazy-barrel disabled | **🏆 0.60s** | 0.63s (+4.02%) |
-| barrel graph · large / default | **🏆 0.45s** | 0.49s (+9.22%) |
-| barrel graph · large / lazy-barrel disabled | **🏆 1.12s** | 1.23s (+9.93%) |
+| barrel graph · small / default | **🏆 0.98s** | 0.99s (+1.65%) |
+| barrel graph · small / lazy-barrel disabled | 1.10s | **🏆 1.00s** (-9.15%) |
+| barrel graph · medium / default | **🏆 0.97s** | 1.09s (+12.74%) |
+| barrel graph · medium / lazy-barrel disabled | **🏆 1.46s** | 1.59s (+8.23%) |
+| barrel graph · large / default | 0.95s | **🏆 0.94s** (-1.13%) |
+| barrel graph · large / lazy-barrel disabled | 2.89s | **🏆 2.83s** (-2.28%) |
+
+### Memory comparison (MiB, peak process-tree footprint)
+
+| Case | baseline: 1.0.0-beta.2 | candidate: 1.0.0-rc.0 |
+| --- | --- | --- |
+| barrel graph · small / default | **🏆 130.63** | 132.79 (+1.66%) |
+| barrel graph · small / lazy-barrel disabled | **🏆 139.37** | 139.84 (+0.34%) |
+| barrel graph · medium / default | **🏆 131.18** | 132.70 (+1.16%) |
+| barrel graph · medium / lazy-barrel disabled | 218.43 | **🏆 209.77** (-3.96%) |
+| barrel graph · large / default | **🏆 141.26** | 144.70 (+2.43%) |
+| barrel graph · large / lazy-barrel disabled | 435.97 | **🏆 423.74** (-2.80%) |
 
 ## Variability
 
@@ -27,23 +40,42 @@ MAD is unscaled. CV uses sample standard deviation (n − 1). Evaluate CV togeth
 
 | Case | Column | Status | n | Median | Min–max | MAD | SD | CV | Files | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| barrel graph · small / default | baseline: 0.11.0 | passed | 6 | 0.43s | 0.42s–0.44s | 0.00s | 0.01s | 1.51% | 20 | 40 |
-| barrel graph · small / default | candidate: 0.12.6 | passed | 6 | 0.45s | 0.44s–0.47s | 0.01s | 0.01s | 3.03% | 20 | 40 |
-| barrel graph · small / lazy-barrel disabled | baseline: 0.11.0 | passed | 6 | 0.44s | 0.43s–0.45s | 0.00s | 0.01s | 1.75% | 20 | 40 |
-| barrel graph · small / lazy-barrel disabled | candidate: 0.12.6 | passed | 6 | 0.47s | 0.45s–0.50s | 0.01s | 0.02s | 3.62% | 20 | 40 |
-| barrel graph · medium / default | baseline: 0.11.0 | passed | 6 | 0.45s | 0.42s–0.46s | 0.01s | 0.02s | 3.66% | 20 | 40 |
-| barrel graph · medium / default | candidate: 0.12.6 | passed | 6 | 0.48s | 0.43s–0.51s | 0.03s | 0.03s | 6.56% | 20 | 40 |
-| barrel graph · medium / lazy-barrel disabled | baseline: 0.11.0 | passed | 6 | 0.60s | 0.59s–0.64s | 0.02s | 0.02s | 3.96% | 20 | 40 |
-| barrel graph · medium / lazy-barrel disabled | candidate: 0.12.6 | passed | 6 | 0.63s | 0.61s–0.66s | 0.01s | 0.02s | 2.95% | 20 | 40 |
-| barrel graph · large / default | baseline: 0.11.0 | passed | 6 | 0.45s | 0.43s–0.50s | 0.01s | 0.02s | 5.16% | 20 | 40 |
-| barrel graph · large / default | candidate: 0.12.6 | passed | 6 | 0.49s | 0.46s–0.51s | 0.01s | 0.02s | 3.12% | 20 | 40 |
-| barrel graph · large / lazy-barrel disabled | baseline: 0.11.0 | passed | 6 | 1.12s | 1.05s–1.19s | 0.03s | 0.05s | 4.45% | 20 | 40 |
-| barrel graph · large / lazy-barrel disabled | candidate: 0.12.6 | passed | 6 | 1.23s | 1.14s–1.36s | 0.06s | 0.08s | 6.37% | 20 | 40 |
+| barrel graph · small / default | baseline: 1.0.0-beta.2 | passed | 6 | 0.98s | 0.91s–1.15s | 0.06s | 0.10s | 10.33% | 20 | 40 |
+| barrel graph · small / default | candidate: 1.0.0-rc.0 | passed | 6 | 0.99s | 0.93s–1.08s | 0.05s | 0.07s | 6.82% | 20 | 40 |
+| barrel graph · small / lazy-barrel disabled | baseline: 1.0.0-beta.2 | passed | 6 | 1.10s | 0.95s–1.29s | 0.08s | 0.12s | 11.45% | 20 | 40 |
+| barrel graph · small / lazy-barrel disabled | candidate: 1.0.0-rc.0 | passed | 6 | 1.00s | 0.96s–1.18s | 0.04s | 0.09s | 8.72% | 20 | 40 |
+| barrel graph · medium / default | baseline: 1.0.0-beta.2 | passed | 6 | 0.97s | 0.89s–1.10s | 0.07s | 0.09s | 8.86% | 20 | 40 |
+| barrel graph · medium / default | candidate: 1.0.0-rc.0 | passed | 6 | 1.09s | 0.89s–1.45s | 0.10s | 0.19s | 17.31% | 20 | 40 |
+| barrel graph · medium / lazy-barrel disabled | baseline: 1.0.0-beta.2 | passed | 6 | 1.46s | 1.36s–1.53s | 0.04s | 0.06s | 4.21% | 20 | 40 |
+| barrel graph · medium / lazy-barrel disabled | candidate: 1.0.0-rc.0 | passed | 6 | 1.59s | 1.38s–1.73s | 0.06s | 0.12s | 7.63% | 20 | 40 |
+| barrel graph · large / default | baseline: 1.0.0-beta.2 | passed | 6 | 0.95s | 0.89s–1.19s | 0.05s | 0.11s | 11.03% | 20 | 40 |
+| barrel graph · large / default | candidate: 1.0.0-rc.0 | passed | 6 | 0.94s | 0.90s–1.03s | 0.04s | 0.06s | 5.83% | 20 | 40 |
+| barrel graph · large / lazy-barrel disabled | baseline: 1.0.0-beta.2 | passed | 6 | 2.89s | 2.72s–3.27s | 0.10s | 0.20s | 6.80% | 20 | 40 |
+| barrel graph · large / lazy-barrel disabled | candidate: 1.0.0-rc.0 | passed | 6 | 2.83s | 2.61s–3.20s | 0.05s | 0.19s | 6.78% | 20 | 40 |
+
+## Memory
+
+Peak process-tree physical footprint in MiB (macOS `phys_footprint`, summed every ~50 ms).
+
+| Case | Column | Status | n | Median MiB | Min–max MiB | CV |
+| --- | --- | --- | --- | --- | --- | --- |
+| barrel graph · small / default | baseline: 1.0.0-beta.2 | passed | 6 | 130.63 | 128.35–131.70 | 1.10% |
+| barrel graph · small / default | candidate: 1.0.0-rc.0 | passed | 6 | 132.79 | 128.55–134.69 | 1.56% |
+| barrel graph · small / lazy-barrel disabled | baseline: 1.0.0-beta.2 | passed | 6 | 139.37 | 137.17–141.49 | 1.11% |
+| barrel graph · small / lazy-barrel disabled | candidate: 1.0.0-rc.0 | passed | 6 | 139.84 | 136.58–142.50 | 1.74% |
+| barrel graph · medium / default | baseline: 1.0.0-beta.2 | passed | 6 | 131.18 | 129.84–132.77 | 0.75% |
+| barrel graph · medium / default | candidate: 1.0.0-rc.0 | passed | 6 | 132.70 | 131.72–135.81 | 1.27% |
+| barrel graph · medium / lazy-barrel disabled | baseline: 1.0.0-beta.2 | passed | 6 | 218.43 | 214.81–243.14 | 5.13% |
+| barrel graph · medium / lazy-barrel disabled | candidate: 1.0.0-rc.0 | passed | 6 | 209.77 | 203.50–219.87 | 2.54% |
+| barrel graph · large / default | baseline: 1.0.0-beta.2 | passed | 6 | 141.26 | 136.28–146.74 | 3.02% |
+| barrel graph · large / default | candidate: 1.0.0-rc.0 | passed | 6 | 144.70 | 140.09–147.71 | 1.75% |
+| barrel graph · large / lazy-barrel disabled | baseline: 1.0.0-beta.2 | passed | 6 | 435.97 | 424.48–459.23 | 2.92% |
+| barrel graph · large / lazy-barrel disabled | candidate: 1.0.0-rc.0 | passed | 6 | 423.74 | 409.60–436.88 | 2.24% |
 
 ## Inputs and provenance
 
-- `reports/data/releases-0110-0126-2026-11-06T03-35-39-993Z-0458303c-baseline-barrel.json`: 2026-11-06T03:35:40.014Z; Node v24.11.1; Apple M4 Max × 14; logical CPUs: not recorded; available parallelism: 14; darwin arm64; lockfile SHA-256: 7f35af5876a5c68b2da3985e75cf92db3f4ae3891a513ba7c354e587e09b8421. Source: npm / 0.11.0; fingerprint: 27da13cc2b4ab0a6ce1f46eab28f7cf323a8fce1a7074ae84c2b26d151792f8c.
-- `reports/data/releases-0110-0126-2026-11-06T03-35-42-602Z-85140dec-candidate-barrel.json`: 2026-11-06T03:35:42.619Z; Node v24.11.1; Apple M4 Max × 14; logical CPUs: not recorded; available parallelism: 14; darwin arm64; lockfile SHA-256: 7123888d5cfe1ee770452ece3fca53bf0702544ea23a11b4dce7557cace858c1. Source: npm / 0.12.6; fingerprint: 7d901a930ef93f885c74f9d3e8ab22dbdaef06698b4f32a0611c98105e956bde.
+- `reports/data/ci-versions-merged-2026-12-14T07-39-26-073Z-baseline-barrel.json`: 2026-12-14T07:14:53.776Z; Node v26.13.0; Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64; lockfile SHA-256: 088d4d2fadb0d86c7a45b962a869f89359e6412664c119791d721fd239523ea3. Source: npm / 1.0.0-beta.2; fingerprint: aa8e9947810160e9fc96912bf8ad0af7646f8bd591193a2baef7fc83bc642340.
+- `reports/data/ci-versions-merged-2026-12-14T07-39-26-073Z-candidate-barrel.json`: 2026-12-14T07:14:54.157Z; Node v26.13.0; Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64; lockfile SHA-256: 38f0cf00a8fde30839b8a3eb480f5c80cabafb40c71c0a2c6f1f273485373953. Source: npm / 1.0.0-rc.0; fingerprint: bdf91707af9dd9e6197966933abd310a11364697013dd079fec8b762574d0e95.
 
 Published inputs retain every sample, warmup, test count, timestamp and compatibility fingerprint. Full logs, commands and source snapshots are stored separately; meta.publication.sourceSha256 identifies the original result JSON.
 Versions are measured in paired case/round order, alternating the first side each round and fixture. No benchmark processes overlap. Workload dependencies, fixtures, configurations, harness and host compatibility are checked before calculating changes.
