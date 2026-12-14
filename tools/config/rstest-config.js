@@ -34,7 +34,7 @@ export function benchBrowser() {
     browser: {
       enabled: true,
       provider: 'playwright',
-      browser: 'chromium',
+      instances: [{ browserName: 'chromium' }],
       headless: true,
     },
   }

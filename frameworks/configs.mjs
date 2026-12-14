@@ -62,7 +62,7 @@ export default defineConfig({ include: ['tests/**/*.test.{ts,tsx}'], testEnviron
   ${framework === 'rstest-vmForks' ? "pool: 'vmForks'," : ''}
   ${framework === 'rstest-vmThreads' ? "pool: 'vmThreads'," : ''}
   coverage: { enabled: !!process.env.BENCH_COVERAGE, provider: process.env.BENCH_COVERAGE || 'v8', include: ['src/**/*.{ts,tsx}'], exclude: ['src/**/*.d.ts', 'src/features/*/index.ts'], reporters: ['json'], reportsDirectory: './coverage' },
-  ...(process.env.BENCH_BROWSER ? { browser: { enabled: true, provider: 'playwright', browser: 'chromium', headless: true } } : {}),
+  ...(process.env.BENCH_BROWSER ? { browser: { enabled: true, provider: 'playwright', instances: [{ browserName: 'chromium' }], headless: true } } : {}),
 })\n`,
     )
   }

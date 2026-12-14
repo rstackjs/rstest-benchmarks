@@ -121,6 +121,38 @@ test('real report CLI updates a nested README and detects stale output without r
     assert.match(staleReadme.stderr, /Stale README/)
     assert.match(readFileSync(readmePath, 'utf8'), /stale/)
     writeFileSync(readmePath, rendered)
+    const scalingOutput = join(dir, 'scaling.md')
+    writeFileSync(
+      config,
+      JSON.stringify({
+        readmePath,
+        reports: [
+          {
+            output,
+            marker: 'versions',
+            columns: [
+              { label: 'Baseline', files: [baseline] },
+              { label: 'Candidate', files: [candidate] },
+            ],
+          },
+          {
+            output: scalingOutput,
+            columns: [
+              { label: 'Baseline', files: [baseline] },
+              { label: 'Candidate', files: [candidate] },
+            ],
+          },
+        ],
+      }),
+    )
+    assert.equal(cli(['--config', config, '--readme']).status, 0)
+    const scalingSvgPath = join(dir, 'charts/scaling-elapsed.svg')
+    const scalingSvg = readFileSync(scalingSvgPath, 'utf8')
+    assert.match(scalingSvg, /▼ -50\.00%/)
+    assert.equal(cli(['--config', config, '--check']).status, 0)
+    writeFileSync(scalingSvgPath, 'stale')
+    assert.match(cli(['--config', config, '--check']).stderr, /Stale chart/)
+    writeFileSync(scalingSvgPath, scalingSvg)
     writeFileSync(output, 'stale')
     const check = cli(['--config', config, '--check'])
     assert.notEqual(check.status, 0)

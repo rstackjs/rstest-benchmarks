@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
-import { comparisonReport, readmeBlock } from './lib/report.mjs'
+import { comparisonReport, readmeBlock, reportCharts } from './lib/report.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const { values } = parseArgs({
@@ -79,6 +79,8 @@ for (const report of generated) {
       assets,
     )
     readme = readme.slice(0, from) + body + readme.slice(to)
+  } else if (values.readme || values.check) {
+    reportCharts(spec, report, assets)
   }
 }
 for (const [file, svg] of assets) {

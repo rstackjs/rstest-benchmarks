@@ -153,6 +153,33 @@ test('publication updates selected tables, context and inputs, preserving other 
   }
 })
 
+test('publication also generates SVG charts for non-marker suites such as scaling and pools', () => {
+  const { root, record, write } = fixture()
+  try {
+    for (const run of record.runs) {
+      run.suite = 'scaling'
+      const doc = JSON.parse(readFileSync(join(root, run.file), 'utf8'))
+      doc.suite = 'scaling'
+      doc.results[0].dimension = 'files'
+      doc.results[0].scale = 'small'
+      write(run.file, doc)
+    }
+    record.reports = [{ output: 'results/run/reports/scaling.md' }]
+    publishComparison(root, join(root, 'results/run'), record)
+    for (const file of [
+      'reports/charts/scaling-elapsed.svg',
+      'reports/charts/scaling-elapsed-dark.svg',
+      'reports/charts/scaling-memory.svg',
+      'reports/charts/scaling-memory-dark.svg',
+    ]) {
+      assert.equal(existsSync(join(root, file)), true, `Missing ${file}`)
+      assert.match(readFileSync(join(root, file), 'utf8'), /local abcdef12/)
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
 test('publication CLI imports a completed CI artifact without changing the framework homepage', () => {
   const { root, record, write } = fixture()
   try {

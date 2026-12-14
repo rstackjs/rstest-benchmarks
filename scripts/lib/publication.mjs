@@ -10,7 +10,7 @@ import {
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { reportInput } from './publish.mjs'
-import { comparisonReport, readmeBlock } from './report.mjs'
+import { comparisonReport, readmeBlock, reportCharts } from './report.mjs'
 import { formatCpu } from './host.mjs'
 
 const outputs = {
@@ -110,7 +110,10 @@ export function publishComparison(root, directory, record) {
   const charts = new Map()
   for (const report of updated) {
     const { spec } = report
-    if (!spec.marker) continue
+    if (!spec.marker) {
+      reportCharts(spec, report, charts)
+      continue
+    }
     // Migrate the existing handwritten measurement introduction into the generated block.
     const heading =
       spec.marker === 'versions'

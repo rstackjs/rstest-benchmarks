@@ -13,7 +13,7 @@ export default class {
         errors: unhandledErrors.length + summary.files.failed,
         failures: [
           ...unhandledErrors,
-          ...testResults.filter((r) => r.status === 'fail'),
+          ...testResults.filter((r) => r.status === 'fail' || r.status === 'failed'),
         ],
       }),
     )

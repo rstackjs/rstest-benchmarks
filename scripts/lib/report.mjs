@@ -588,6 +588,13 @@ function rankedTable(columns, rows) {
   ]))
 }
 
+export function reportCharts(spec, report, assets = new Map()) {
+  const labels = spec.columns.map(column => column.label)
+  readmeTable('elapsed', report.elapsed, labels, report.summary, spec.output, spec.output, assets)
+  readmeTable('memory', report.memory, labels, report.memorySummary, spec.output, spec.output, assets)
+  return assets
+}
+
 export function readmeBlock(spec, report, load, readmePath = 'README.md', assets = new Map()) {
   if (spec.readme) {
     const indices = spec.readme.columns
