@@ -84,9 +84,9 @@ The [report index](../reports/README.md) links all five comparisons. [Recorded s
 
 <!-- benchmark:coverage:start -->
 
-Source: [GitHub Actions](https://github.com/rstackjs/rstest-benchmarks/actions/runs/47762317300), commit `c24ffebf53c45a55a267814d077dd4fb92549578`, attempt 1.
+Source: [GitHub Actions](https://github.com/rstackjs/rstest-benchmarks/actions/runs/49231386674), commit `f1708e2ebd1952b2818b463befe34a7a69fe8bac`, attempt 1.
 
-Sources: baseline: **1.0.0-beta.1** (npm); candidate: **1.0.0-beta.2** (npm). Measured 2026-12-07 (UTC); Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64, Node v26.13.0.
+Sources: baseline: **1.0.0-beta.2** (npm); candidate: **1.0.0-rc.0** (npm). Measured 2026-12-14 (UTC); Apple M1 (Virtual) × 3; logical CPUs: 3; available parallelism: 3; darwin arm64, Node v26.13.0.
 
 1 warmup(s) and **6 timed runs per supported case**; medians are reported. 15 selected cases. Every candidate percentage is relative to the baseline; negative means less elapsed time.
 
@@ -104,23 +104,23 @@ Bold marks the lowest comparable median. Candidate Δ shows the change from base
 <details>
 <summary>Table data and comparison notes</summary>
 
-| Case | baseline: 1.0.0-beta.1 | candidate: 1.0.0-beta.2 | Δ |
+| Case | baseline: 1.0.0-beta.2 | candidate: 1.0.0-rc.0 | Δ |
 | --- | --- | --- | --- |
-| Node module graph / none | 2.54s | 2.51s | -1.33% |
-| Node module graph / v8 | 3.49s | 3.85s | +10.47% |
-| Node module graph / istanbul | 3.16s | 3.08s | -2.47% |
-| Node dependencies and service logic / none | 1.62s | 1.72s | +5.99% |
-| Node dependencies and service logic / v8 | 2.09s | 2.36s | +13.02% |
-| Node dependencies and service logic / istanbul | 2.04s | 1.78s | -12.68% |
-| React + jsdom / none | 9.66s | 9.69s | +0.36% |
-| React + jsdom / v8 | 12.13s | 13.06s | +7.61% |
-| React + jsdom / istanbul | 9.61s | 9.38s | -2.34% |
-| barrel graph · medium / none | 1.72s | 2.01s | +16.99% |
-| barrel graph · medium / v8 | 2.64s | 2.66s | +0.78% |
-| barrel graph · medium / istanbul | 1.90s | 1.96s | +2.88% |
-| barrel graph · large / none | 1.43s | 1.40s | -2.71% |
-| barrel graph · large / v8 | 1.86s | 2.06s | +10.68% |
-| barrel graph · large / istanbul | 1.51s | 1.61s | +6.40% |
+| Node module graph / none | 2.11s | 2.01s | -5.04% |
+| Node module graph / v8 | 3.24s | 3.31s | +2.12% |
+| Node module graph / istanbul | 2.49s | 2.61s | +5.09% |
+| Node dependencies and service logic / none | 1.89s | 2.07s | +9.92% |
+| Node dependencies and service logic / v8 | 2.49s | 2.38s | -4.23% |
+| Node dependencies and service logic / istanbul | 2.20s | 1.76s | -19.69% |
+| React + jsdom / none | 11.31s | 11.46s | +1.38% |
+| React + jsdom / v8 | 12.98s | 15.22s | +17.21% |
+| React + jsdom / istanbul | 12.18s | 12.02s | -1.27% |
+| barrel graph · medium / none | 1.06s | 1.12s | +5.81% |
+| barrel graph · medium / v8 | 1.59s | 1.64s | +3.37% |
+| barrel graph · medium / istanbul | 1.26s | 1.35s | +7.82% |
+| barrel graph · large / none | 1.02s | 1.03s | +1.17% |
+| barrel graph · large / v8 | 1.67s | 1.59s | -4.50% |
+| barrel graph · large / istanbul | 1.34s | 1.25s | -6.57% |
 
 </details>
 
@@ -134,23 +134,23 @@ Bold marks the lowest comparable median. Candidate Δ shows the change from base
 <details>
 <summary>Table data and comparison notes</summary>
 
-| Case | baseline: 1.0.0-beta.1 | candidate: 1.0.0-beta.2 | Δ |
+| Case | baseline: 1.0.0-beta.2 | candidate: 1.0.0-rc.0 | Δ |
 | --- | --- | --- | --- |
-| Node module graph / none | 153.61 | 151.64 | -1.28% |
-| Node module graph / v8 | 222.65 | 205.54 | -7.69% |
-| Node module graph / istanbul | 224.04 | 198.73 | -11.30% |
-| Node dependencies and service logic / none | 164.97 | 158.70 | -3.80% |
-| Node dependencies and service logic / v8 | 175.03 | 176.27 | +0.71% |
-| Node dependencies and service logic / istanbul | 196.95 | 190.18 | -3.44% |
-| React + jsdom / none | 431.26 | 424.39 | -1.59% |
-| React + jsdom / v8 | 415.63 | 421.46 | +1.40% |
-| React + jsdom / istanbul | 446.58 | 454.87 | +1.86% |
-| barrel graph · medium / none | 137.08 | 133.09 | -2.91% |
-| barrel graph · medium / v8 | 147.91 | 146.75 | -0.79% |
-| barrel graph · medium / istanbul | 170.26 | 166.63 | -2.13% |
-| barrel graph · large / none | 143.83 | 145.73 | +1.32% |
-| barrel graph · large / v8 | 153.83 | 158.45 | +3.00% |
-| barrel graph · large / istanbul | 173.62 | 176.11 | +1.44% |
+| Node module graph / none | 153.61 | 154.92 | +0.85% |
+| Node module graph / v8 | 216.08 | 190.11 | -12.02% |
+| Node module graph / istanbul | 199.61 | 202.06 | +1.22% |
+| Node dependencies and service logic / none | 161.62 | 160.14 | -0.92% |
+| Node dependencies and service logic / v8 | 174.02 | 175.24 | +0.70% |
+| Node dependencies and service logic / istanbul | 186.47 | 189.55 | +1.65% |
+| React + jsdom / none | 424.70 | 409.16 | -3.66% |
+| React + jsdom / v8 | 421.76 | 416.95 | -1.14% |
+| React + jsdom / istanbul | 437.76 | 434.52 | -0.74% |
+| barrel graph · medium / none | 130.79 | 134.35 | +2.72% |
+| barrel graph · medium / v8 | 150.42 | 147.65 | -1.84% |
+| barrel graph · medium / istanbul | 163.84 | 166.90 | +1.87% |
+| barrel graph · large / none | 144.24 | 143.58 | -0.46% |
+| barrel graph · large / v8 | 156.02 | 157.78 | +1.13% |
+| barrel graph · large / istanbul | 179.14 | 179.50 | +0.20% |
 
 </details>
 
