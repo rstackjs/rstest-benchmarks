@@ -43,7 +43,7 @@ export function renderReport(record, source = 'framework result') {
         .join(', ') +
       '.',
     '',
-    `${record.options.runs} measured runs per framework/case/cache condition; medians. Each sample is a fresh process. Warm cache: one warmup after clearing caches; cold cache: cleared before every measured run. Node compile cache disabled; OS page cache and background load uncontrolled. Framework defaults, except explicitly named variants.`,
+    `${record.options.runs} measured runs per framework/case/cache condition; medians. Each sample is a fresh process. Warm cache: one warmup after clearing caches; cold cache: cleared before every measured run. ${record.options.compileCache ? 'Node compile cache follows framework defaults' : 'Node compile cache disabled'}; OS page cache and background load uncontrolled. Framework defaults, except explicitly named variants.`,
     '',
     'Memory is the peak of the summed macOS physical footprint (`phys_footprint`) over the benchmarked command\'s process tree, sampled every ~50 ms and excluding the benchmark driver; the table shows the median across runs in MiB. Elapsed time comes from a timing pass with no sampler running; memory comes from a separate pass that reruns the same command under the sampler with the same cache preparation. Installations and generation are outside timing. All samples retained.',
     '',

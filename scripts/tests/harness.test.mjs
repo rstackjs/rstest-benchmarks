@@ -72,6 +72,8 @@ test('median, MAD, sample SD, CV and empty/singleton behavior', () => {
 
 test('CLI rejects invalid filters/options and preserves defaults', () => {
   assert.equal(parseOptions('main', []).runs, 5)
+  assert.equal(parseOptions('main', [])['compile-cache'], false)
+  assert.equal(parseOptions('main', ['--compile-cache'])['compile-cache'], true)
   for (const args of [
     ['--runs', '0'],
     ['--runs', '1.5'],
@@ -92,7 +94,34 @@ test('timed rounds rotate variant order, including reverse starts', () => {
   assert.deepEqual(rotate(['a', 'b', 'c'], 1, true), ['b', 'a', 'c'])
 })
 
-test('benchmark subprocess cannot enable Node compile cache, even with inherited overrides', async (t) => {
+test('opt-in allows a framework to create its own cache without inheriting overrides', async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'rstest-cache-policy-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const env = environment({
+    ...process.env,
+    NODE_COMPILE_CACHE: join(dir, 'inherited'),
+    NODE_DISABLE_COMPILE_CACHE: '1',
+    NODE_COMPILE_CACHE_READONLY: '1',
+    NODE_COMPILE_CACHE_PORTABLE: '1',
+  }, true)
+  assert.equal(env.CI, 'true')
+  assert.deepEqual(Object.keys(env).filter(key => /^NODE_.*COMPILE_CACHE/.test(key)), [])
+  const result = await execute({
+    command: [
+      process.execPath,
+      '--input-type=module',
+      '-e',
+      'import { enableCompileCache, constants } from "node:module"; if (enableCompileCache("./owned").status !== constants.compileCacheStatus.ENABLED) process.exit(1)',
+    ],
+    cwd: dir,
+    env,
+    prefix: join(dir, 'probe'),
+    timeoutMs: 5000,
+  })
+  assert.equal(result.exitCode, 0)
+})
+
+test('by default the benchmark subprocess cannot enable Node compile cache, even with inherited overrides', async (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'rstest-cache-policy-'))
   try {
     const env = environment({

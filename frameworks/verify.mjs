@@ -1,3 +1,4 @@
+import { compileCacheKeys } from '../scripts/lib/host.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
@@ -13,6 +14,19 @@ export function verifySamples(record, source = 'result.json') {
   assert.equal(record.status, 'completed')
   assert(record.plan?.length > 0, 'Missing benchmark plan')
   assert(Number.isSafeInteger(record.options.runs) && record.options.runs > 0)
+  for (const { environment } of [...record.samples, ...record.memorySamples]) {
+    // Historical results only recorded the directory and disable flag.
+    if (record.options.compileCache === undefined) {
+      assert.equal(environment.NODE_DISABLE_COMPILE_CACHE, '1')
+      assert.equal(environment.NODE_COMPILE_CACHE, null)
+      continue
+    }
+    assert.equal(typeof record.options.compileCache, 'boolean')
+    for (const key of compileCacheKeys) {
+      const disabled = key === 'NODE_DISABLE_COMPILE_CACHE' && !record.options.compileCache
+      assert.equal(environment[key], disabled ? '1' : null, key)
+    }
+  }
   let expectedSamples = 0
   for (const group of record.plan)
     for (const condition of record.options.conditions) {
@@ -72,8 +86,6 @@ export function verifySamples(record, source = 'result.json') {
           assert.equal(s.counts.passed, group.item.tests)
           assert.equal(s.counts.failed + s.counts.skipped + s.counts.errors, 0)
           assert(s.wallMs > 0)
-          assert.equal(s.environment.NODE_DISABLE_COMPILE_CACHE, '1')
-          assert.equal(s.environment.NODE_COMPILE_CACHE, null)
           if (group.provider !== 'none') assert(s.coveredFiles.length > 0)
         }
       }

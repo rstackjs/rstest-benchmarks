@@ -31,7 +31,7 @@ import {
   browserIdentity,
 } from './lib/provenance.mjs'
 import { singleReport } from './lib/report.mjs'
-import { formatCpu } from './lib/host.mjs'
+import { compileCacheKeys, compileCacheNote, formatCpu } from './lib/host.mjs'
 import { createProgress, versionRunCounts } from './lib/progress.mjs'
 
 // Counters a memory run must reproduce from its timing run.
@@ -59,6 +59,7 @@ export function parseOptions(suite, args) {
       apps: { type: 'string' },
       scales: { type: 'string' },
       reverse: { type: 'boolean', default: false },
+      'compile-cache': { type: 'boolean', default: false },
       memory: { type: 'boolean', default: false },
       'timeout-ms': { type: 'string', default: '120000' },
       help: { type: 'boolean', default: false },
@@ -92,7 +93,7 @@ export function parseOptions(suite, args) {
   return values
 }
 
-export function environment(inherited = process.env) {
+export function environment(inherited = process.env, compileCache = false) {
   const env = { ...inherited, CI: 'true', NO_COLOR: '1', LC_ALL: 'C' }
   for (const key of Object.keys(env)) {
     if (
@@ -101,14 +102,13 @@ export function environment(inherited = process.env) {
         'LIBRARY_SCALE',
         'LIBRARY_DIMENSION',
         'BARREL_SCALE',
-        'NODE_COMPILE_CACHE',
-        'NODE_DISABLE_COMPILE_CACHE',
+        ...compileCacheKeys,
         'FORCE_COLOR',
       ].includes(key)
     )
       delete env[key]
   }
-  env.NODE_DISABLE_COMPILE_CACHE = '1'
+  if (!compileCache) env.NODE_DISABLE_COMPILE_CACHE = '1'
   return env
 }
 
@@ -120,8 +120,7 @@ function savedEnvironment(env) {
     'LANG',
     'TZ',
     'NODE_OPTIONS',
-    'NODE_COMPILE_CACHE',
-    'NODE_DISABLE_COMPILE_CACHE',
+    ...compileCacheKeys,
     'UV_THREADPOOL_SIZE',
     'RAYON_NUM_THREADS',
     'PLAYWRIGHT_BROWSERS_PATH',
@@ -155,7 +154,7 @@ export async function* suiteSteps(
   const options = parseOptions(suite, args)
   if (options.help) {
     console.log(
-      `Suite: ${suite}\n--list --memory --apps <names> --runs <n> --warmup <n> --label <name> --timeout-ms <ms> --reverse\nPools/barrel/scaling: --scales small,medium,large\nOutputs: results/<label>-<timestamp>-<id>/result.json and report.md`,
+      `Suite: ${suite}\n--list --memory --compile-cache --apps <names> --runs <n> --warmup <n> --label <name> --timeout-ms <ms> --reverse\nPools/barrel/scaling: --scales small,medium,large\nOutputs: results/<label>-<timestamp>-<id>/result.json and report.md`,
     )
     return
   }
@@ -241,14 +240,13 @@ export async function* suiteSteps(
             order ??
             'rotating rounds within each fixture; versions measured separately',
           reverse: options.reverse,
-          cache:
-            'Node compile cache disabled via NODE_DISABLE_COMPILE_CACHE=1; clear Rstest build and sequencing caches once per fixture before warmups; retain across variants and timed rounds',
+          cache: `${compileCacheNote(options['compile-cache'])} Clear Rstest build and sequencing caches once per fixture before warmups and retain them across variants and timed rounds.`,
           maxWorkers: 'Rstest default (unset)',
           memory: measureMemory
             ? 'macOS phys_footprint summed over the command process tree every ~50 ms, excluding the benchmark driver; peak per run'
             : null,
           environment:
-            'Inherited environment; BENCH_*, scale and Node compile-cache overrides cleared, then NODE_DISABLE_COMPILE_CACHE=1 enforced. Only documented non-secret controls saved.',
+            'Inherited environment; BENCH_*, scale and Node compile-cache overrides cleared before applying the selected Node compile cache policy. Only documented non-secret controls saved.',
         },
       },
       generations: [],
@@ -287,7 +285,7 @@ export async function* suiteSteps(
         group: `${first.app}:${first.dimension}:${first.scale}`,
       }
       const appDir = join(root, 'apps', first.app)
-      const env = environment()
+      const env = environment(process.env, options['compile-cache'])
       if (first.app === 'node-library') {
         env.LIBRARY_SCALE = first.scale ?? 'medium'
         env.LIBRARY_DIMENSION = first.dimension ?? 'combined'

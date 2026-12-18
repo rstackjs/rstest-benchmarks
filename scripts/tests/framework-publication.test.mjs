@@ -37,6 +37,27 @@ function fixture(t) {
   return { root, input, record }
 }
 
+test('framework publication checks both passes and reports opt-in cache policy', (t) => {
+  const { root, input, record } = fixture(t)
+  record.options.compileCache = true
+  for (const sample of [...record.samples, ...record.memorySamples]) {
+    Object.assign(sample.environment, {
+      NODE_DISABLE_COMPILE_CACHE: null,
+      NODE_COMPILE_CACHE_READONLY: null,
+      NODE_COMPILE_CACHE_PORTABLE: null,
+    })
+  }
+  writeFileSync(input, JSON.stringify(record))
+  refreshReport({ root, input })
+  assert.match(readFileSync(join(root, 'README.md'), 'utf8'), /controls its own Node compile cache/)
+  for (const pass of [record.samples, record.memorySamples]) {
+    pass[0].environment.NODE_DISABLE_COMPILE_CACHE = '1'
+    writeFileSync(input, JSON.stringify(record))
+    assert.throws(() => refreshReport({ root, input }), /NODE_DISABLE_COMPILE_CACHE/)
+    pass[0].environment.NODE_DISABLE_COMPILE_CACHE = null
+  }
+})
+
 test('framework publication updates tables and provenance together, with repeatable checks', (t) => {
   const { root, input, record: original } = fixture(t)
   refreshReport({ root, input })

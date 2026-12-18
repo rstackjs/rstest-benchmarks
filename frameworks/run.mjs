@@ -38,7 +38,7 @@ import { report } from './report.mjs'
 import { verify, countKeys } from './verify.mjs'
 import { ciContext, ciResultDirectory } from '../scripts/lib/ci.mjs'
 import { selectedFor, orderFor } from './order.mjs'
-import { formatCpu } from '../scripts/lib/host.mjs'
+import { compileCacheKeys, formatCpu } from '../scripts/lib/host.mjs'
 import { createProgress, frameworkRunCounts } from '../scripts/lib/progress.mjs'
 import { readWorkers, slotVariables } from './workers.mjs'
 import { selectCases } from '../scripts/lib/selection.mjs'
@@ -50,6 +50,7 @@ const { values } = parseArgs({
     suites: { type: 'string', default: 'main,browser' },
     cases: { type: 'string' },
     'exclude-cases': { type: 'string' },
+    'compile-cache': { type: 'boolean', default: false },
     'dry-run': { type: 'boolean' },
     label: { type: 'string', default: 'frameworks' },
     install: { type: 'boolean', default: false },
@@ -109,7 +110,7 @@ const planned = selectCases(
 const groups = planned.filter((g) => g.frameworks.length)
 if (!groups.length) throw Error('No matching cases')
 if (values['dry-run']) {
-  console.log(JSON.stringify({ groups, ...(rstestSource ? { rstestSource } : {}) }, null, 2))
+  console.log(JSON.stringify({ groups, compileCache: values['compile-cache'], ...(rstestSource ? { rstestSource } : {}) }, null, 2))
   process.exit(0)
 }
 const host = {
@@ -176,6 +177,7 @@ const record = {
   startedAt: new Date().toISOString(),
   options: {
     runs,
+    compileCache: values['compile-cache'],
     conditions,
     suites,
     cases: values.cases,
@@ -309,7 +311,7 @@ try {
       prefix = join(directory, 'logs', String(id)),
       countPath = prefix + '.json'
     const env = {
-      ...environment(),
+      ...environment(process.env, record.options.compileCache),
       FRAMEWORK_REPORT: countPath,
       RTL_SKIP_AUTO_CLEANUP: 'true',
     }
@@ -407,8 +409,7 @@ try {
       command,
       cwd,
       environment: {
-        NODE_DISABLE_COMPILE_CACHE: env.NODE_DISABLE_COMPILE_CACHE,
-        NODE_COMPILE_CACHE: env.NODE_COMPILE_CACHE ?? null,
+        ...Object.fromEntries(compileCacheKeys.map((key) => [key, env[key] ?? null])),
         CI: env.CI,
         NODE_OPTIONS: env.NODE_OPTIONS ?? null,
         RTL_SKIP_AUTO_CLEANUP: env.RTL_SKIP_AUTO_CLEANUP,

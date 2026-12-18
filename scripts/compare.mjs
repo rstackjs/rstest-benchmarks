@@ -58,6 +58,7 @@ const { values } = parseArgs({
     label: { type: 'string', default: 'compare' },
     'timeout-ms': { type: 'string', default: '120000' },
     reverse: { type: 'boolean', default: false },
+    'compile-cache': { type: 'boolean', default: false },
     memory: { type: 'boolean', default: false },
     'dry-run': { type: 'boolean' },
     help: { type: 'boolean' },
@@ -69,6 +70,7 @@ if (values.help) {
   --apps <names> --scales <sizes> --runs 5 --warmup 1 --label compare
   --cases <app names or full case IDs> --exclude-cases <app names or full case IDs>
   --timeout-ms 120000 --reverse --dry-run --update-readme
+  --compile-cache lets each framework manage its Node compile cache
   --memory adds a separate peak process-tree footprint pass (always on for coverage)
 Repeat --candidate or use comma-separated versions or preview links. README updates are off by default.
 Local sources are installed, freshly built and packed before timing. Outputs stay under results/.`)
@@ -104,6 +106,7 @@ async function compareSources() {
   for (const name of ['apps', 'scales'])
     if (values[name]) args.push(`--${name}`, values[name])
   if (values.reverse) args.push('--reverse')
+  if (values['compile-cache']) args.push('--compile-cache')
   if (values.memory) args.push('--memory')
   const matrix = Object.fromEntries(
     selected.map((suite) => [
@@ -126,7 +129,7 @@ async function compareSources() {
   if (values['dry-run']) {
     console.log(
       JSON.stringify(
-        { sources, matrix, memorySuites, updateReadme: values['update-readme'] },
+        { sources, matrix, memorySuites, compileCache: values['compile-cache'], updateReadme: values['update-readme'] },
         null,
         2,
       ),
@@ -176,7 +179,7 @@ async function compareSources() {
     const result = await execute({
       command,
       cwd,
-      env: environment(),
+      env: environment(process.env, values['compile-cache']),
       prefix: join(
         dir,
         'logs',

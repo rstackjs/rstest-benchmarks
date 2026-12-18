@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { dirname, relative } from 'node:path'
 import { statistics, seconds, percent } from './stats.mjs'
 import { versionRow, tableLegend, readmeTable } from './version-tables.mjs'
-import { formatCpu } from './host.mjs'
+import { compileCacheNote, formatCpu } from './host.mjs'
 
 const escape = (value) =>
   String(value ?? 'unknown')
@@ -456,9 +456,13 @@ export function comparisonReport(
       ),
     ).entries(),
   ]
+  const cacheNotes = new Set(inputs.flatMap(([, meta]) =>
+    meta.options?.['compile-cache'] == null ? [] : [compileCacheNote(meta.options['compile-cache'])],
+  ))
   const published = inputs.some(([, meta]) => meta.publication)
   const memorySummary = memorySummaryRows.length ? table(headers, memorySummaryRows) : ''
   const overview = [
+    ...(cacheNotes.size ? [...cacheNotes, ''] : []),
     tableLegend,
     '',
     '### Elapsed time (s)',

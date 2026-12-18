@@ -3,6 +3,10 @@ name: Rstest version benchmark
 on:
   workflow_dispatch:
     inputs:
+      compile_cache:
+        description: Allow each framework to manage its Node compile cache
+        type: boolean
+        default: false
       runs:
         description: Timed runs per case (use a multiple of the number of versions)
         type: string
@@ -74,8 +78,6 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
-    env:
-      NODE_DISABLE_COMPILE_CACHE: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -90,6 +92,7 @@ jobs:
       - name: Run benchmarks
         id: benchmark
         env:
+          BENCH_COMPILE_CACHE: ${{ inputs.compile_cache }}
           BENCH_MEMORY: ${{ inputs.memory }}
           BENCH_SUITE: ${{ matrix.suite }}
           BENCH_CASE: ${{ matrix.cases }}
@@ -99,6 +102,7 @@ jobs:
         shell: bash
         run: |
           args=()
+          if [[ "$BENCH_COMPILE_CACHE" == "true" ]]; then args+=(--compile-cache); fi
           if [[ "$BENCH_MEMORY" != "false" ]]; then args+=(--memory); fi
           pnpm compare "${args[@]}" --baseline "$BENCH_BASELINE" --candidate "$BENCH_CANDIDATE" --suites "$BENCH_SUITE" --cases "$BENCH_CASE" --runs "$BENCH_RUNS" --label ci-versions
       - name: Publish job summary

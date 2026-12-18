@@ -1,3 +1,4 @@
+import { compileCacheNote } from '../scripts/lib/host.mjs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
@@ -103,7 +104,7 @@ function context(record, rendered, command) {
     const markdown = ['cold', 'warm'].map((condition) => sections[condition]?.[metric]?.browser && `**${condition} cache**\n\n${sections[condition][metric].browser}`).filter(Boolean).join('\n\n')
     return `**Browser mode · ${metricNames[metric]}**\n\n${tableImage(browserTableName(metric), `Browser mode ${metricNames[metric]} table`)}\n\n${details('Table data', markdown)}`
   }).filter(Boolean).join('\n\n')
-  const run = `${record.options.runs} timed runs per supported case and cache condition; all **${summary.measured} timed samples and ${summary.warmups} warmups passed**. Node compile cache is disabled. Default concurrency; named Rstest pool variants change only the pool. Cold and warm framework caches are reported separately; OS page cache and background load are uncontrolled. Browser mode compares Vitest against default Rstest only.`
+  const run = `${record.options.runs} timed runs per supported case and cache condition; all **${summary.measured} timed samples and ${summary.warmups} warmups passed**. ${compileCacheNote(record.options.compileCache)} Default concurrency; named Rstest pool variants change only the pool. Cold and warm framework caches are reported separately; OS page cache and background load are uncontrolled. Browser mode compares Vitest against default Rstest only.`
   const rstest = record.rstestSource ? `Rstest source: \`${record.rstestSource.requested}\`. The run records its resolved versions and dependency lockfile.\n\n` : ''
   return [
     provenance(record),

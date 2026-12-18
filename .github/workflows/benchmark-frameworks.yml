@@ -7,6 +7,10 @@ on:
   merge_group:
   workflow_dispatch:
     inputs:
+      compile_cache:
+        description: Allow each framework to manage its Node compile cache
+        type: boolean
+        default: false
       runs:
         description: Timed runs per case/cache condition (10 is optional for fuller order balancing)
         type: string
@@ -62,8 +66,6 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
-    env:
-      NODE_DISABLE_COMPILE_CACHE: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -83,6 +85,7 @@ jobs:
       - name: Run benchmarks
         id: benchmark
         env:
+          BENCH_COMPILE_CACHE: ${{ inputs.compile_cache }}
           BENCH_RUNS: ${{ inputs.runs || '5' }}
           BENCH_SUITE: ${{ matrix.suite }}
           BENCH_CASE: ${{ matrix.cases }}
@@ -90,6 +93,7 @@ jobs:
         shell: bash
         run: |
           args=()
+          if [[ "$BENCH_COMPILE_CACHE" == "true" ]]; then args+=(--compile-cache); fi
           if [[ -n "$BENCH_RSTEST_VERSION" ]]; then
             args+=(--rstest-version "$BENCH_RSTEST_VERSION")
           fi

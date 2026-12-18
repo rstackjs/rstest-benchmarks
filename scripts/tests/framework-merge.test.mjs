@@ -106,6 +106,7 @@ test('merging refuses inputs with different identity, duplicates or failed runs'
   assert.throws(attempt((parts) => { parts[2].record.dependencies = { ...parts[2].record.dependencies, vitest: '0.0.1' } }), /dependencies differs/)
   assert.throws(attempt((parts) => { parts[1].record.versions = { ...parts[1].record.versions, jest: '0.0.1' } }), /versions differs/)
   assert.throws(attempt((parts) => { parts[1].record.host = { ...parts[1].record.host, cpu: 'other' } }), /host\.cpu differs/)
+  assert.throws(attempt((parts) => { parts[1].record.options.compileCache = true }), /options\.compileCache differs/)
   assert.throws(attempt((parts) => { parts[1].record.options.runs = 7 }), /options\.runs differs/)
   assert.throws(attempt((parts) => { parts[1].record.status = 'failed' }), /failed, not completed/)
   assert.throws(attempt((parts) => { parts[1].record.ci.sha = 'other' }), /ci\.sha differs/)
