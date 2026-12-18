@@ -10,7 +10,9 @@ In each row the best (lowest) result is marked 🏆. Cell color follows the fact
 
 <!-- framework-results:start -->
 
-Run [49231355588](https://github.com/rstackjs/rstest-benchmarks/actions/runs/49231355588) (attempt 1), commit `f1708e2` · 2026-12-14 · Apple M1 (Virtual), 3 CPUs, GitHub-hosted macOS runner image 20261207.0585.1 · Node v26.13.0 · jest **30.5.2**, vitest **5.1.0**, vitest-vmForks **5.1.0**, rstest **1.0.0-rc.0**, rstest-vmForks **1.0.0-rc.0**, @swc/jest **0.2.39**
+Run [50234185076](https://github.com/rstackjs/rstest-benchmarks/actions/runs/50234185076) (attempt 1), commit `86dc435` · 2026-12-18 · Apple M1 (Virtual), 3 CPUs, GitHub-hosted macOS runner image 20261215.0602.1, 20261207.0585.1 · Node v26.13.0 · jest **30.5.2**, vitest **5.2.0-beta.3**, vitest-vmForks **5.2.0-beta.3**, rstest **1.0.0-rc.1**, rstest-vmForks **1.0.0-rc.1**, @swc/jest **0.2.39**
+
+Rstest source: `1.0.0-rc.1`. The run records its resolved versions and dependency lockfile.
 
 ### Elapsed time, cold cache
 
@@ -24,14 +26,14 @@ Run [49231355588](https://github.com/rstackjs/rstest-benchmarks/actions/runs/492
 
 | Case | Jest + SWC | Vitest | Vitest vmForks | Rstest | Rstest vmForks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Backend | 1.14s (+5%) | 2.07s (+91%) | 1.17s (+9%) | 1.46s (+36%) | **1.08s** |
-| Barrel | 10.5s (+1335%) | 16.4s (+2128%) | 12.4s (+1591%) | 1.57s (+113%) | **0.73s** |
-| Many files | 5.14s (+46%) | 24.6s (+597%) | 6.77s (+92%) | 16.1s (+357%) | **3.53s** |
-| Node · 2 files | 0.58s (+72%) | 0.44s (+30%) | 0.48s (+41%) | **0.34s** | 0.43s (+28%) |
-| React · 2 files | 1.37s (+8%) | 1.31s (+3%) | **1.27s** | 1.70s (+34%) | 1.70s (+33%) |
-| Module graph | 4.60s (+122%) | 9.85s (+376%) | 5.89s (+184%) | 3.88s (+88%) | **2.07s** |
-| React + jsdom | 2.13s (+6%) | 8.68s (+332%) | **2.01s** | 5.27s (+162%) | 2.49s (+24%) |
-| Node startup | 0.68s (+24%) | 0.78s (+43%) | 0.77s (+41%) | 0.66s (+20%) | **0.55s** |
+| Backend | 1.12s (+37%) | 2.51s (+207%) | 1.50s (+84%) | 1.57s (+93%) | **0.82s** |
+| Barrel | 12.2s (+2006%) | 11.4s (+1873%) | 14.9s (+2483%) | 1.19s (+106%) | **0.58s** |
+| Many files | 6.94s (+59%) | 37.5s (+759%) | 10.8s (+147%) | 20.9s (+378%) | **4.36s** |
+| Node · 2 files | 0.58s (+40%) | 0.50s (+19%) | 0.56s (+34%) | 0.42s (+1%) | **0.42s** |
+| React · 2 files | 0.96s (+13%) | 0.97s (+14%) | **0.85s** | 1.09s (+29%) | 1.02s (+20%) |
+| Module graph | 4.96s (+157%) | 8.07s (+317%) | 6.54s (+238%) | 3.74s (+93%) | **1.93s** |
+| React + jsdom | **2.45s** | 9.75s (+298%) | 2.74s (+12%) | 7.32s (+199%) | 2.63s (+7%) |
+| Node startup | 0.55s (+16%) | 0.63s (+33%) | 0.63s (+32%) | **0.47s** | 0.50s (+6%) |
 
 </details>
 
@@ -51,14 +53,14 @@ Within a case, bar length is proportional to the value. Across cases, the longes
 
 | Case | Jest + SWC | Vitest | Vitest vmForks | Rstest | Rstest vmForks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Backend | 374 (+144%) | 162 (+6%) | 303 (+97%) | **153** | 309 (+101%) |
-| Barrel | 1102 (+709%) | 585 (+330%) | 1007 (+640%) | **136** | 162 (+19%) |
-| Many files | 456 (+138%) | **191** | 508 (+166%) | 209 (+9%) | 547 (+186%) |
-| Node · 2 files | 123 (+13%) | **109** | 132 (+21%) | 111 (+2%) | 129 (+19%) |
-| React · 2 files | 237 (+<1%) | **236** | 262 (+11%) | 298 (+26%) | 305 (+29%) |
-| Module graph | 564 (+134%) | 299 (+24%) | 617 (+156%) | **241** | 483 (+101%) |
-| React + jsdom | 518 (+95%) | **266** | 478 (+80%) | 345 (+30%) | 504 (+89%) |
-| Node startup | 131 (+15%) | 115 (+1%) | 136 (+20%) | **114** | 134 (+18%) |
+| Backend | 377 (+152%) | 182 (+22%) | 327 (+119%) | **149** | 315 (+111%) |
+| Barrel | 1097 (+744%) | 736 (+466%) | 1095 (+742%) | **130** | 158 (+21%) |
+| Many files | 461 (+129%) | 215 (+7%) | 501 (+149%) | **201** | 429 (+113%) |
+| Node · 2 files | 119 (+32%) | 131 (+45%) | 152 (+68%) | **90** | 123 (+36%) |
+| React · 2 files | **238** | 259 (+9%) | 274 (+15%) | 305 (+28%) | 312 (+31%) |
+| Module graph | 578 (+151%) | 424 (+84%) | 628 (+172%) | **231** | 465 (+101%) |
+| React + jsdom | 522 (+82%) | **287** | 571 (+99%) | 378 (+32%) | 507 (+76%) |
+| Node startup | 134 (+15%) | 135 (+16%) | 160 (+37%) | **117** | 130 (+11%) |
 
 </details>
 
@@ -81,14 +83,14 @@ Within a case, bar length is proportional to the value. Across cases, the longes
 
 | Case | Jest + SWC | Vitest | Vitest vmForks | Rstest | Rstest vmForks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Backend | 1.06s (+20%) | 1.97s (+122%) | 1.02s (+15%) | 1.77s (+100%) | **0.88s** |
-| Barrel | 5.18s (+815%) | 10.1s (+1685%) | 6.34s (+1020%) | 1.41s (+149%) | **0.57s** |
-| Many files | 5.15s (+15%) | 28.1s (+526%) | 8.46s (+88%) | 20.4s (+354%) | **4.49s** |
-| Node · 2 files | **0.31s** | 0.37s (+17%) | 0.43s (+38%) | 0.32s (+3%) | 0.39s (+25%) |
-| React · 2 files | **0.75s** | 0.93s (+25%) | 1.09s (+47%) | 1.38s (+85%) | 1.23s (+65%) |
-| Module graph | 2.99s (+29%) | 6.73s (+189%) | 3.74s (+61%) | 3.65s (+57%) | **2.33s** |
-| React + jsdom | **1.72s** | 8.11s (+371%) | 2.40s (+39%) | 6.05s (+251%) | 2.42s (+41%) |
-| Node startup | **0.38s** | 0.65s (+70%) | 0.52s (+35%) | 0.56s (+47%) | 0.42s (+11%) |
+| Backend | 0.94s (+7%) | 2.13s (+143%) | 1.20s (+36%) | 1.51s (+72%) | **0.88s** |
+| Barrel | 4.73s (+557%) | 7.81s (+983%) | 6.36s (+783%) | 1.33s (+85%) | **0.72s** |
+| Many files | 5.43s (+12%) | 35.9s (+642%) | 8.58s (+77%) | 23.0s (+374%) | **4.85s** |
+| Node · 2 files | **0.26s** | 0.36s (+40%) | 0.45s (+73%) | 0.32s (+22%) | 0.39s (+48%) |
+| React · 2 files | **0.80s** | 0.90s (+12%) | 1.09s (+36%) | 1.35s (+68%) | 1.58s (+96%) |
+| Module graph | 2.91s (+39%) | 6.83s (+227%) | 3.42s (+64%) | 3.93s (+88%) | **2.09s** |
+| React + jsdom | **2.23s** | 9.89s (+344%) | 2.76s (+24%) | 7.38s (+231%) | 3.07s (+38%) |
+| Node startup | **0.38s** | 0.64s (+72%) | 0.64s (+69%) | 0.54s (+45%) | 0.46s (+22%) |
 
 </details>
 
@@ -108,14 +110,14 @@ Within a case, bar length is proportional to the value. Across cases, the longes
 
 | Case | Jest + SWC | Vitest | Vitest vmForks | Rstest | Rstest vmForks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Backend | 226 (+47%) | 159 (+3%) | 292 (+90%) | **154** | 306 (+98%) |
-| Barrel | 819 (+497%) | 486 (+254%) | 938 (+584%) | **137** | 162 (+18%) |
-| Many files | 451 (+190%) | **156** | 472 (+203%) | 212 (+36%) | 444 (+185%) |
-| Node · 2 files | **47** | 105 (+124%) | 125 (+168%) | 108 (+131%) | 129 (+175%) |
-| React · 2 files | **134** | 233 (+74%) | 261 (+95%) | 300 (+123%) | 303 (+126%) |
-| Module graph | 540 (+127%) | 245 (+3%) | 556 (+134%) | **238** | 493 (+107%) |
-| React + jsdom | 495 (+100%) | **248** | 456 (+84%) | 328 (+32%) | 505 (+104%) |
-| Node startup | **63** | 110 (+74%) | 134 (+111%) | 123 (+94%) | 133 (+111%) |
+| Backend | 228 (+53%) | 174 (+17%) | 317 (+113%) | **149** | 311 (+109%) |
+| Barrel | 832 (+520%) | 508 (+279%) | 963 (+618%) | **134** | 159 (+18%) |
+| Many files | 451 (+158%) | **175** | 474 (+171%) | 201 (+15%) | 426 (+144%) |
+| Node · 2 files | **51** | 126 (+148%) | 145 (+184%) | 113 (+121%) | 126 (+146%) |
+| React · 2 files | **132** | 257 (+94%) | 271 (+105%) | 306 (+131%) | 314 (+138%) |
+| Module graph | 533 (+129%) | 286 (+23%) | 549 (+135%) | **233** | 434 (+86%) |
+| React + jsdom | 515 (+89%) | **273** | 543 (+99%) | 325 (+19%) | 522 (+91%) |
+| Node startup | **61** | 133 (+116%) | 155 (+153%) | 114 (+86%) | 136 (+121%) |
 
 </details>
 
@@ -142,13 +144,13 @@ Within a case, bar length is proportional to the value. Across cases, the longes
 
 | Case | Jest + SWC | Vitest | Vitest vmForks | Rstest | Rstest vmForks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| React + jsdom · browser | — | **5.29s** | — | 5.75s (+9%) | — |
+| React + jsdom · browser | — | **4.56s** | — | 5.46s (+20%) | — |
 
 **warm cache**
 
 | Case | Jest + SWC | Vitest | Vitest vmForks | Rstest | Rstest vmForks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| React + jsdom · browser | — | **4.15s** | — | 5.80s (+40%) | — |
+| React + jsdom · browser | — | **4.78s** | — | 7.27s (+52%) | — |
 
 </details>
 
@@ -166,13 +168,13 @@ Within a case, bar length is proportional to the value. Across cases, the longes
 
 | Case | Jest + SWC | Vitest | Vitest vmForks | Rstest | Rstest vmForks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| React + jsdom · browser | — | 928 (+131%) | — | **403** | — |
+| React + jsdom · browser | — | 836 (+135%) | — | **356** | — |
 
 **warm cache**
 
 | Case | Jest + SWC | Vitest | Vitest vmForks | Rstest | Rstest vmForks |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| React + jsdom · browser | — | 805 (+101%) | — | **400** | — |
+| React + jsdom · browser | — | 708 (+100%) | — | **354** | — |
 
 </details>
 
@@ -186,7 +188,7 @@ Within a case, bar length is proportional to the value. Across cases, the longes
 Reproduce this matrix using the matching source checkout and pinned dependencies:
 
 ```sh
-pnpm compare:frameworks --suites main,browser --cases minimal-node,minimal-react,startup,many-files,module-graph,backend,barrel,react --frameworks jest,vitest,vitest-vmForks,rstest,rstest-vmForks --runs 5
+pnpm compare:frameworks --suites main,browser --cases minimal-node,minimal-react,startup,many-files,module-graph,backend,barrel,react --frameworks jest,vitest,vitest-vmForks,rstest,rstest-vmForks --runs 5 --rstest-version 1.0.0-rc.1
 ```
 
 The full runner list is in the [complete report](frameworks/reports/report.md).
@@ -194,6 +196,8 @@ The full runner list is in the [complete report](frameworks/reports/report.md).
 </details>
 
 <!-- framework-results:end -->
+
+> To reproduce [run #50](https://github.com/rstackjs/rstest-benchmarks/actions/runs/50234185076), check out [`86dc435`](https://github.com/rstackjs/rstest-benchmarks/commit/86dc4354feeeaf6d4f8c09b8095b0d46d4620543) and append `--vitest-version 5.2.0-beta.3 --jest-version 30.5.2` to the command in **Run details and reproduction**. That run also used `--rstest-version 1.0.0-rc.1`.
 
 ## Methodology
 
