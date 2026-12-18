@@ -42,7 +42,7 @@ import { formatCpu } from '../scripts/lib/host.mjs'
 import { createProgress, frameworkRunCounts } from '../scripts/lib/progress.mjs'
 import { readWorkers, slotVariables } from './workers.mjs'
 import { selectCases } from '../scripts/lib/selection.mjs'
-import { parseRstestVersion, prepareDependencies } from './dependencies.mjs'
+import { parseRstestVersion, parseVersionOptions, prepareDependencies } from './dependencies.mjs'
 const { values } = parseArgs({
   options: {
     runs: { type: 'string', default: '6' },
@@ -55,9 +55,12 @@ const { values } = parseArgs({
     install: { type: 'boolean', default: false },
     frameworks: { type: 'string', default: frameworks.join(',') },
     'rstest-version': { type: 'string' },
+    'vitest-version': { type: 'string' },
+    'jest-version': { type: 'string' },
   },
 })
 const rstestSource = parseRstestVersion(values['rstest-version'])
+const versionOptions = parseVersionOptions(values)
 if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(values.label))
   throw Error('Invalid label')
 const runs = Number(values.runs),
@@ -109,7 +112,7 @@ const planned = selectCases(
 const groups = planned.filter((g) => g.frameworks.length)
 if (!groups.length) throw Error('No matching cases')
 if (values['dry-run']) {
-  console.log(JSON.stringify({ groups, ...(rstestSource ? { rstestSource } : {}) }, null, 2))
+  console.log(JSON.stringify({ groups, ...versionOptions, rstestSource }, null, 2))
   process.exit(0)
 }
 const host = {
@@ -121,13 +124,13 @@ const host = {
   parallelism: availableParallelism(),
 }
 console.log(`[host] ${formatCpu(host)}; ${host.platform}; Node ${host.node}`)
-const prepared = prepareDependencies(root, rstestSource, values.install)
+const prepared = prepareDependencies(root, rstestSource, versionOptions, values.install)
 const dependencyRoot = prepared.directory
 const deps = JSON.parse(
   readFileSync(join(dependencyRoot, 'package.json')),
 ).dependencies
 if (
-  (!rstestSource && values.install) ||
+  (dependencyRoot === join(root, 'frameworks') && values.install) ||
   Object.keys(deps).some(
     (name) =>
       !existsSync(join(dependencyRoot, 'node_modules', name, 'package.json')),
@@ -181,6 +184,7 @@ const record = {
     cases: values.cases,
     excludeCases: values['exclude-cases'],
     frameworks: requested,
+    ...versionOptions,
     ...(rstestSource ? { rstestVersion: rstestSource.requested } : {}),
   },
   host,
@@ -285,7 +289,7 @@ try {
   record.plan = groups
   const progress = createProgress(frameworkRunCounts(groups, conditions, runs))
   if (groups.some((group) => group.suite === 'browser')) {
-    const { chromium } = await import('playwright')
+    const { chromium } = createRequire(join(dependencyRoot, 'package.json'))('playwright')
     const executable = chromium.executablePath()
     record.browser = {
       executable,

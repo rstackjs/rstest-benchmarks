@@ -20,6 +20,12 @@ on:
       rstest_version:
         description: Exact Rstest npm version or pkg.pr.new core URL (empty uses the lockfile)
         type: string
+      vitest_version:
+        description: Exact Vitest npm version, including prereleases (empty uses the lockfile)
+        type: string
+      jest_version:
+        description: Exact Jest npm version, including prereleases (empty uses the lockfile)
+        type: string
 
 permissions:
   contents: read
@@ -87,11 +93,19 @@ jobs:
           BENCH_SUITE: ${{ matrix.suite }}
           BENCH_CASE: ${{ matrix.cases }}
           BENCH_RSTEST_VERSION: ${{ inputs.rstest_version }}
+          BENCH_VITEST_VERSION: ${{ inputs.vitest_version }}
+          BENCH_JEST_VERSION: ${{ inputs.jest_version }}
         shell: bash
         run: |
           args=()
           if [[ -n "$BENCH_RSTEST_VERSION" ]]; then
             args+=(--rstest-version "$BENCH_RSTEST_VERSION")
+          fi
+          if [[ -n "$BENCH_VITEST_VERSION" ]]; then
+            args+=(--vitest-version "$BENCH_VITEST_VERSION")
+          fi
+          if [[ -n "$BENCH_JEST_VERSION" ]]; then
+            args+=(--jest-version "$BENCH_JEST_VERSION")
           fi
           pnpm compare:frameworks --suites "$BENCH_SUITE" --frameworks jest,vitest,vitest-vmForks,rstest,rstest-vmForks --cases "$BENCH_CASE" --runs "$BENCH_RUNS" --label ci-frameworks "${args[@]}"
       - name: Package verified merge input

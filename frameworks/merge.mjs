@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path'
 
 const identityKeys = ['schemaVersion', 'lockHash', 'harnessHash', 'dependencies', 'versions', 'rstestSource']
 const hostKeys = ['node', 'cpu', 'logicalCpuCount', 'platform', 'os', 'parallelism']
-const optionKeys = ['runs', 'conditions', 'frameworks', 'rstestVersion']
+const optionKeys = ['runs', 'conditions', 'frameworks', 'rstestVersion', 'vitestVersion', 'jestVersion']
 
 const union = (target, source, what, from) => {
   for (const [key, value] of Object.entries(source ?? {})) {

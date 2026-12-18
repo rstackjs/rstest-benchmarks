@@ -15,18 +15,45 @@ export function parseRstestVersion(value) {
 
 export { rstestSpecs }
 
-export function prepareDependencies(root, source, reinstall = false) {
+const companions = {
+  vitest: ['vitest', '@vitest/browser-playwright', '@vitest/coverage-v8', '@vitest/coverage-istanbul'],
+  jest: ['jest', '@jest/globals', 'jest-environment-jsdom'],
+}
+
+export function parseVersionOptions(values) {
+  const options = {}
+  for (const name of Object.keys(companions)) {
+    const value = values[`${name}-version`]
+    if (value === undefined || value === '') continue
+    if (!exactVersion.test(value))
+      throw new Error(`--${name}-version requires an exact npm version (including prereleases)`)
+    options[`${name}Version`] = value
+  }
+  return options
+}
+
+export function frameworkSpecs(source, options) {
+  const specs = source ? rstestSpecs(source) : {}
+  for (const [name, packages] of Object.entries(companions)) {
+    const version = options[`${name}Version`]
+    if (version) for (const id of packages) specs[id] = version
+  }
+  return specs
+}
+
+export function prepareDependencies(root, source, options, reinstall = false) {
   const pinned = join(root, 'frameworks')
-  if (!source) return { directory: pinned }
+  const specs = frameworkSpecs(source, options)
+  if (!Object.keys(specs).length) return { directory: pinned }
   const manifest = JSON.parse(readFileSync(join(pinned, 'package.json'), 'utf8'))
   const lock = readFileSync(join(pinned, 'pnpm-lock.yaml'))
   const workspace = readFileSync(join(pinned, 'pnpm-workspace.yaml'), 'utf8')
-  const identity = createHash('sha256').update(JSON.stringify({ source, manifest, workspace })).update(lock).digest('hex').slice(0, 20)
+  const identity = createHash('sha256').update(JSON.stringify({ specs, manifest, workspace })).update(lock).digest('hex').slice(0, 20)
   const directory = join(root, 'results', 'framework-dependencies', identity)
-  const specs = rstestSpecs(source)
   const wanted = { ...manifest, dependencies: { ...manifest.dependencies, ...specs } }
   const ready = join(directory, 'installed.json')
-  if (reinstall || !existsSync(ready) || !existsSync(join(directory, 'node_modules'))) {
+  const install = reinstall || !existsSync(ready) || !existsSync(join(directory, 'node_modules'))
+  if (install) {
     mkdirSync(directory, { recursive: true })
     rmSync(ready, { force: true })
     writeFileSync(join(directory, 'package.json'), JSON.stringify(wanted, null, 2) + '\n')
@@ -39,14 +66,19 @@ export function prepareDependencies(root, source, reinstall = false) {
       ? workspace.replace('minimumReleaseAgeExclude:\n', `minimumReleaseAgeExclude:\n${exclusions}`)
       : `${workspace}\nminimumReleaseAgeExclude:\n${exclusions}`
     writeFileSync(join(directory, 'pnpm-workspace.yaml'), `${config}\noverrides: ${JSON.stringify(specs)}\n`)
-    console.log(`[dependencies] Installing Rstest ${source.requested} in ${directory}`)
+    console.log(`[dependencies] Installing ${JSON.stringify(specs)} in ${directory}`)
     const installed = spawnSync('pnpm', ['install', '--no-frozen-lockfile'], { cwd: directory, stdio: 'inherit' })
-    if (installed.status !== 0) throw new Error(`Failed to install Rstest ${source.requested}; see pnpm output above (the core, browser and both coverage packages are required)`)
-    // Only mark the installation reusable after checking direct and transitive imports.
-    const versions = verifyRstestDependencies(directory, source)
-    writeFileSync(ready, JSON.stringify({ source, versions }, null, 2))
+    if (installed.status !== 0) throw new Error('Failed to install framework versions. Check that all companion packages exist at the requested versions.')
   }
-  return { directory, source: { ...source, packages: rstestSpecs(source), versions: verifyRstestDependencies(directory, source) } }
+  const versions = source ? verifyRstestDependencies(directory, source) : {}
+  for (const [id, version] of Object.entries(specs)) {
+    if (id in versions) continue
+    const pkg = JSON.parse(readFileSync(join(directory, 'node_modules', id, 'package.json')))
+    if (pkg.name !== id || pkg.version !== version)
+      throw new Error(`Expected ${id}@${version}, got ${pkg.name}@${pkg.version}`)
+  }
+  if (install) writeFileSync(ready, JSON.stringify(specs, null, 2))
+  return { directory, source: source && { ...source, packages: rstestSpecs(source), versions } }
 }
 
 export function verifyRstestDependencies(directory, source) {

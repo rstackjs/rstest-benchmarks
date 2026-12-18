@@ -125,7 +125,12 @@ export function refreshReport({ root, input = join(root, 'frameworks/reports/res
   const endMarker = '<!-- framework-results:end -->'
   const start = readme.indexOf(startMarker), end = readme.indexOf(endMarker)
   assert(start >= 0 && end > start && readme.lastIndexOf(startMarker) === start && readme.lastIndexOf(endMarker) === end, 'Missing, duplicate or invalid framework result markers')
-  const command = `pnpm compare:frameworks --suites ${record.options.suites.join(',')} --cases ${cases.map((item) => item.id).join(',')} --frameworks ${record.options.frameworks.join(',')} --runs ${record.options.runs}${record.rstestSource ? ` --rstest-version ${record.rstestSource.requested}` : ''}`
+  const command = [
+    `pnpm compare:frameworks --suites ${record.options.suites.join(',')} --cases ${cases.map((item) => item.id).join(',')} --frameworks ${record.options.frameworks.join(',')} --runs ${record.options.runs}`,
+    record.options.vitestVersion && `--vitest-version ${record.options.vitestVersion}`,
+    record.options.jestVersion && `--jest-version ${record.options.jestVersion}`,
+    record.rstestSource && `--rstest-version ${record.rstestSource.requested}`,
+  ].filter(Boolean).join(' ')
   const body = `\n\n${context(record, rendered, command)}\n\n`
   const updates = new Map([
     ['README.md', readme.slice(0, start + startMarker.length) + body + readme.slice(end)],

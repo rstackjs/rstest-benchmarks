@@ -284,18 +284,23 @@ pnpm compare:frameworks --suites main --conditions warm --runs 6
 </details>
 
 <details>
-<summary>Select a Rstest version</summary>
+<summary>Select framework versions</summary>
 
-`--rstest-version` accepts an exact npm version (including prereleases) or a commit-addressed pkg.pr.new URL for `@rstest/core`:
+Use any combination of `--vitest-version`, `--jest-version` and `--rstest-version` with exact npm versions, including prereleases. Omit all three to use the checked-in lockfile. Tags such as `latest` and version ranges are rejected.
 
 ```sh
-pnpm compare:frameworks --rstest-version 0.12.5 --suites main --cases minimal-node --runs 5
+pnpm compare:frameworks --vitest-version 5.2.0-beta.3 --jest-version 30.5.2 --rstest-version 1.0.0-rc.1 --runs 5
+pnpm compare:frameworks --jest-version 30.4.1 --suites main --cases minimal-node --runs 5
 pnpm compare:frameworks --rstest-version 'https://pkg.pr.new/@rstest/core@<commit-sha>' --runs 5
 ```
 
-Replace `<commit-sha>` with the published preview's commit hash. Repository-qualified URLs such as `https://pkg.pr.new/web-infra-dev/rstest/@rstest/core@<commit-sha>` are also supported. The core, browser, V8 coverage and Istanbul coverage packages must all be available for that release or commit; they are installed together, including transitive core overrides. Mutable tags such as `latest` and branch URLs are rejected.
+Each selected version must exist for the runner and its companion packages.
 
-The runner installs the selected packages in an isolated directory under `results/framework-dependencies/`, leaving the repository's pinned packages unchanged. Other direct dependencies retain their pinned versions. Each result records the requested source, resolved versions and effective dependency manifest, workspace configuration and lockfile. Omitting the option uses the checked-in lockfile. This option applies to the framework comparison; `use-version` changes the separate Rstest version-benchmark apps.
+- Vitest selects `vitest`, `@vitest/browser-playwright`, `@vitest/coverage-v8` and `@vitest/coverage-istanbul`. Vite stays pinned.
+- Jest selects `jest`, `@jest/globals` and `jest-environment-jsdom`. SWC stays pinned.
+- Rstest selects the core, browser and both coverage packages. It also accepts a commit-addressed pkg.pr.new core URL, including `https://pkg.pr.new/web-infra-dev/rstest/@rstest/core@<commit-sha>`.
+
+The runner installs each combination under `results/framework-dependencies/` and keeps other direct dependencies pinned. All pool variants share their framework's version. Results record the requested versions, resolved dependencies, effective manifest, workspace configuration and lockfile. The separate Rstest version-benchmark apps use `use-version`.
 
 </details>
 
@@ -311,7 +316,8 @@ The runner installs the selected packages in an isolated directory under `result
 | `--exclude-cases` | none | Exclude case IDs after applying `--cases` |
 | `--dry-run` | off | Print the selected workload without installing or running tests |
 | `--frameworks` | `jest,vitest,rstest` | Select frameworks; optional entries: `vitest-vmForks`, `rstest-vmForks`, `jest-babel` |
-| `--install` | off | Reinstall pinned dependencies before measuring |
+| `--vitest-version`, `--jest-version`, `--rstest-version` | pinned | Override framework versions independently (see above) |
+| `--install` | off | Reinstall the selected dependencies before measuring |
 | `--label` | `frameworks` | Result directory prefix |
 
 With three frameworks, use a multiple of six runs to balance order. For four-framework comparisons including `rstest-vmForks`, use a multiple of eight. With both Vitest and Rstest vmForks variants (five runners), CI defaults to five runs; ten is optional for forward/reverse and browser order balancing. Browser mode compares Vitest and the default Rstest runner.
@@ -321,7 +327,7 @@ With three frameworks, use a multiple of six runs to balance order. For four-fra
 <details>
 <summary>Run in CI and publish results</summary>
 
-The [Frameworks benchmark workflow](.github/workflows/benchmark-frameworks.yml) runs main and browser suites for merge queue entries and qualifying pushes to `main`. Use **Actions → Frameworks benchmark → Run workflow** to choose the repetition count, cases or `rstest_version` (the same value as the local option). Each case runs in its own matrix job and a final job merges the per-case results into one verified result. Rstest release comparisons have separate manual workflows for [performance](.github/workflows/benchmark-versions.yml) and [coverage](.github/workflows/benchmark-version-coverage.yml) (also one job per app, merged). Within a job, all compared runners execute sequentially on the same host; CI uploads reports and raw execution artifacts without committing results.
+The [Frameworks benchmark workflow](.github/workflows/benchmark-frameworks.yml) runs main and browser suites for merge queue entries and qualifying pushes to `main`. Use **Actions → Frameworks benchmark → Run workflow** to choose the repetition count, cases and optional `vitest_version`, `jest_version` and `rstest_version` inputs. Each case runs in its own matrix job and a final job merges the per-case results into one verified result. Rstest release comparisons have separate manual workflows for [performance](.github/workflows/benchmark-versions.yml) and [coverage](.github/workflows/benchmark-version-coverage.yml) (also one job per app, merged). Within a job, all compared runners execute sequentially on the same host; CI uploads reports and raw execution artifacts without committing results.
 
 To update this page from a successful framework run with all eight cases and browser mode, download its merged artifact (`benchmark-frameworks-merged-...`) and extract it under `results/`, preserving the run directory:
 

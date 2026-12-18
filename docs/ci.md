@@ -23,6 +23,7 @@ The push trigger skips changes limited to Markdown and published reports. All wo
 | `cases` | Optional comma-separated case IDs; empty selects all eight | App names or full case IDs; empty selects all cases in the workflow |
 | `exclude_cases` | Comma-separated case IDs to skip | App names or full case IDs to skip |
 | `memory` | Always on | Version performance enables the peak process-tree footprint pass by default (`true`). Coverage always measures footprint. |
+| `vitest_version`, `jest_version` | Exact npm versions, including prereleases. Leave either blank to keep that framework pinned. | — |
 | `rstest_version` | Exact npm version or commit-addressed pkg.pr.new core URL; empty uses the lockfile | — |
 | `baseline` | — | Exact npm version or commit-addressed pkg.pr.new Rstest link, default `1.0.0-beta.2` |
 | `candidate` | — | Npm versions or pkg.pr.new Rstest links, comma-separated, default `1.0.0-rc.0` |
@@ -54,7 +55,7 @@ To compare a preview, enter `0.12.6` as the baseline and `https://pkg.pr.new/@rs
 
 Node is pinned to 26.13.0 and pnpm comes from `package.json`. Node 24.11.1 reproduced a Jest worker SIGSEGV in V8 GC on macOS arm64, matching the stack in [nodejs/node#62393](https://github.com/nodejs/node/issues/62393). The Node 26 pin keeps every runner on the same runtime without disabling JIT or changing concurrency. Results collected on different Node versions must be reported separately.
 
-The framework workflow installs its frozen lockfile and Chromium before measurement. An optional `rstest_version` installs all four Rstest packages into an isolated dependency directory before measurement; the result records the source URL/version, resolved package versions and effective lockfile. See [Select a Rstest version](../README.md#select-a-rstest-version) for local usage and preview requirements. The version performance workflow lets `compare` install each Rstest version and Chromium in its isolated workspace. The coverage workflow installs only the selected Rstest versions and workload dependencies. Neither version workflow installs the framework-comparison dependency set.
+The framework workflow installs its frozen lockfile and Chromium before measurement. The optional `vitest_version`, `jest_version` and `rstest_version` inputs select framework packages and their companions in one isolated directory. All matrix jobs use the same selections. Each result records the requested versions, resolved dependencies and effective lockfile. See [Select framework versions](../README.md#select-framework-versions) for local usage and preview requirements. The version performance workflow lets `compare` install each Rstest version and Chromium in its isolated workspace. The coverage workflow installs only the selected Rstest versions and workload dependencies. Neither version workflow installs the framework-comparison dependency set.
 
 Node compile cache is disabled. Within each job, all compared tools/versions run sequentially on one host, with their default concurrency; different matrix jobs run in parallel on different hosted runners. CI does not restore framework transformation, build or sequencing caches. Cache resets, warmups and rotating order remain controlled by the existing runners.
 

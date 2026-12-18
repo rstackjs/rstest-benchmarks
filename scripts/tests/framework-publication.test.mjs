@@ -218,15 +218,19 @@ test('legacy maxrss framework results are rejected with a clear error', () => {
   )
 })
 
-test('preview source survives publication and appears in reproduction instructions', (t) => {
+test('framework version overrides and preview source survive publication and reproduction', (t) => {
   const { root, input, record } = fixture(t)
   const requested = 'https://pkg.pr.new/@rstest/core@abcdef0'
   record.rstestSource = { kind: 'preview', requested }
   record.options.rstestVersion = requested
+  record.options.vitestVersion = record.versions.vitest
+  record.options.jestVersion = record.versions.jest
   writeFileSync(input, JSON.stringify(record))
   refreshReport({ root, input })
   const readme = readFileSync(join(root, 'README.md'), 'utf8')
   assert(readme.includes(`--rstest-version ${requested}`))
+  assert(readme.includes(`--vitest-version ${record.versions.vitest}`))
+  assert(readme.includes(`--jest-version ${record.versions.jest}`))
   assert(readme.includes(`Rstest source: ${requested}`) || readme.includes(`Rstest source: \`${requested}\``))
   refreshReport({ root, check: true })
 })

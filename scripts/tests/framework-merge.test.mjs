@@ -107,6 +107,8 @@ test('merging refuses inputs with different identity, duplicates or failed runs'
   assert.throws(attempt((parts) => { parts[1].record.versions = { ...parts[1].record.versions, jest: '0.0.1' } }), /versions differs/)
   assert.throws(attempt((parts) => { parts[1].record.host = { ...parts[1].record.host, cpu: 'other' } }), /host\.cpu differs/)
   assert.throws(attempt((parts) => { parts[1].record.options.runs = 7 }), /options\.runs differs/)
+  assert.throws(attempt((parts) => { parts[1].record.options.vitestVersion = '5.2.0-beta.3' }), /options\.vitestVersion differs/)
+  assert.throws(attempt((parts) => { parts[1].record.options.jestVersion = '30.5.2' }), /options\.jestVersion differs/)
   assert.throws(attempt((parts) => { parts[1].record.status = 'failed' }), /failed, not completed/)
   assert.throws(attempt((parts) => { parts[1].record.ci.sha = 'other' }), /ci\.sha differs/)
   assert.throws(attempt((parts) => { parts[1] = { name: 'duplicate', record: structuredClone(parts[0].record) } }), /Duplicate case/)
