@@ -3,6 +3,10 @@ name: Rstest version benchmark
 on:
   workflow_dispatch:
     inputs:
+      paired_cache:
+        description: Compare the same version with Node compile cache disabled (baseline) and framework-managed (candidate)
+        type: boolean
+        default: false
       compile_cache:
         description: Allow each framework to manage its Node compile cache
         type: boolean
@@ -92,6 +96,7 @@ jobs:
       - name: Run benchmarks
         id: benchmark
         env:
+          BENCH_PAIRED_CACHE: ${{ inputs.paired_cache }}
           BENCH_COMPILE_CACHE: ${{ inputs.compile_cache }}
           BENCH_MEMORY: ${{ inputs.memory }}
           BENCH_SUITE: ${{ matrix.suite }}
@@ -102,6 +107,7 @@ jobs:
         shell: bash
         run: |
           args=()
+          if [[ "$BENCH_PAIRED_CACHE" == "true" ]]; then args+=(--paired-cache); fi
           if [[ "$BENCH_COMPILE_CACHE" == "true" ]]; then args+=(--compile-cache); fi
           if [[ "$BENCH_MEMORY" != "false" ]]; then args+=(--memory); fi
           pnpm compare "${args[@]}" --baseline "$BENCH_BASELINE" --candidate "$BENCH_CANDIDATE" --suites "$BENCH_SUITE" --cases "$BENCH_CASE" --runs "$BENCH_RUNS" --label ci-versions

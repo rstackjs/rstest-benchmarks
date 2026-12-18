@@ -58,6 +58,7 @@ const { values } = parseArgs({
     label: { type: 'string', default: 'compare' },
     'timeout-ms': { type: 'string', default: '120000' },
     reverse: { type: 'boolean', default: false },
+    'paired-cache': { type: 'boolean', default: false },
     'compile-cache': { type: 'boolean', default: false },
     memory: { type: 'boolean', default: false },
     'dry-run': { type: 'boolean' },
@@ -70,6 +71,7 @@ if (values.help) {
   --apps <names> --scales <sizes> --runs 5 --warmup 1 --label compare
   --cases <app names or full case IDs> --exclude-cases <app names or full case IDs>
   --timeout-ms 120000 --reverse --dry-run --update-readme
+  --paired-cache alternates the same version with cache disabled and framework defaults
   --compile-cache lets each framework manage its Node compile cache
   --memory adds a separate peak process-tree footprint pass (always on for coverage)
 Repeat --candidate or use comma-separated versions or preview links. README updates are off by default.
@@ -88,6 +90,14 @@ async function compareSources() {
       `--suites must select unique values from ${suites.join(',')}, or all`,
     )
   const sources = parseSources(values.baseline, values.candidate, process.cwd())
+  if (values['paired-cache']) {
+    if (values['compile-cache'] || values['update-readme'] ||
+        Object.keys(sources).length !== 2 || values.baseline !== values.candidate[0]) {
+      throw new Error('--paired-cache requires identical baseline and candidate and no --compile-cache or --update-readme')
+    }
+    sources.baseline.label += ' (Node compile cache disabled)'
+    sources.candidate.label += ' (framework default)'
+  }
   const sides = Object.keys(sources)
   const comparisonTitle = () =>
     Object.values(sources)
@@ -364,7 +374,10 @@ async function compareSources() {
         const workspace = join(dir, sources[side].workspace)
         verifyInstalled(workspace, sources[side])
         record.runs.push({ side, suite, status: 'running' })
-        iterators[side] = suiteSteps(suite, args, {
+        const sideArgs = values['paired-cache'] && side === 'candidate'
+          ? [...args, '--compile-cache']
+          : args
+        iterators[side] = suiteSteps(suite, sideArgs, {
           root: workspace,
           caseIds: matrix[suite].map((item) => item.id),
           progress,
